@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProStroke Billiard — Toko, Katalog &amp; Checkout QRIS</title>
+  <style>
+    /* ============================================================
+       ProStroke Billiard — Dark Emerald & Gold Integrated Stylesheet
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-main: #111413;
+      --bg-card: #191e1c;
+      --bg-dark: #0c0f0e;
+      --bg-input: #121614;
+      --felt-dark: #071b14;
+      --felt-primary: #0b291e;
+      --felt-mid: #0f3829;
+      --felt-border: #1f6e51;
+      --gold: #c9a24d;
+      --gold-hover: #dbb562;
+      --text-light: #f0f2f1;
+      --text-muted: #9ba8a2;
+      --border-dark: #28302d;
+      --mint: #6ee7b7;
+      --amber: #fcd34d;
+      --danger: #f87171;
+      --radius: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* 1. TOP BAR DENGAN IKON INSTAGRAM, YOUTUBE & WHATSAPP DI ATAS WEB UTAMA */
+    .top-bar {
+      background-color: var(--felt-dark);
+      border-bottom: 1px solid #16382b;
+      font-size: 0.78rem;
+      color: #cbd5d0;
+      padding: 0.45rem 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .top-highlight {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .top-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid #1f4f3c;
+      background-color: #0e2d21;
+      color: #f0f2f1;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .top-social-btn:hover {
+      border-color: var(--gold);
+      background-color: #154030;
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .top-social-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .sim-quick-link {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(15, 56, 41, 0.9);
+      border: 1px solid var(--felt-border);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .sim-quick-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* 2. Header & Navigation Bar */
+    .site-header {
+      background-color: var(--felt-primary);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: #cbd5d0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.36rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--felt-mid);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .action-pill-btn {
+      text-decoration: none;
+      background-color: #123b2c;
+      color: var(--text-light);
+      border: 1px solid #1f5c45;
+      padding: 0.45rem 0.72rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .action-pill-btn:hover,
+    .action-pill-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background-color: var(--felt-mid);
+    }
+
+    .pill-badge {
+      background-color: var(--felt-dark);
+      color: var(--gold);
+      border: 1px solid #255743;
+      font-size: 0.72rem;
+      padding: 0.04rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .cart-btn {
+      text-decoration: none;
+      background-color: var(--gold);
+      color: var(--bg-main);
+      border: none;
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: background-color 0.2s;
+    }
+
+    .cart-btn:hover,
+    .cart-btn.active {
+      background-color: var(--gold-hover);
+    }
+
+    .cart-badge {
+      background-color: var(--felt-primary);
+      color: #ffffff;
+      font-size: 0.74rem;
+      padding: 0.06rem 0.44rem;
+      border-radius: 999px;
+    }
+
+    /* 3. Ticker Strip */
+    .ticker-strip {
+      background-color: var(--gold);
+      color: var(--bg-main);
+      overflow: hidden;
+      padding: 0.4rem 0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: ticker-run 30s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      padding: 0 1.4rem;
+      text-transform: uppercase;
+    }
+
+    @keyframes ticker-run {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* 4. Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--felt-mid) 0%, var(--bg-main) 100%);
+      padding: 3rem 0;
+      border-bottom: 1px solid #222926;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mint);
+      background-color: rgba(11, 41, 30, 0.85);
+      border: 1px solid var(--felt-border);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--mint);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+      line-height: 1.18;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      color: #b0bdb7;
+      font-size: 0.98rem;
+      margin-bottom: 1.45rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-top: 1.1rem;
+      border-top: 1px solid #1e332a;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.28rem;
+      color: var(--gold);
+    }
+
+    .stat-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Spotlight Card */
+    .spotlight-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .spotlight-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .spotlight-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: var(--felt-mid);
+      border: 1px solid var(--felt-border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .spotlight-img {
+      height: 195px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--bg-input);
+      margin-bottom: 0.8rem;
+    }
+
+    .spotlight-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spotlight-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .spotlight-specs {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0.25rem 0 0.8rem;
+    }
+
+    .spotlight-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--gold);
+      color: var(--bg-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: inherit;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+      border-color: var(--gold-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: transparent;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: inherit;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      border: 1px solid #31443c;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background-color: rgba(201, 162, 77, 0.06);
+    }
+
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background-color: transparent;
+      color: var(--danger);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: inherit;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: rgba(248, 113, 113, 0.12);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Section & Category Grid */
+    .section-block {
+      padding: 2.25rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid #262e2b;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+
+    .section-header span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .cat-card {
+      text-decoration: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .cat-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #2e3834;
+    }
+
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-card h3 {
+      font-size: 0.9rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .cat-card span {
+      font-size: 0.76rem;
+      color: var(--gold);
+    }
+
+    /* Controls & Product Grid */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.62rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid #2e3834;
+      background-color: var(--bg-main);
+      color: #ffffff;
+      font-size: 0.94rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .filter-select {
+      padding: 0.62rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid #2e3834;
+      background-color: var(--bg-main);
+      color: #ffffff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .product-media {
+      position: relative;
+      height: 220px;
+      background-color: var(--bg-input);
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+      display: block;
+      cursor: pointer;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .stock-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background-color: rgba(15, 56, 41, 0.92);
+      color: var(--mint);
+      border: 1px solid #1b5e45;
+    }
+
+    .stock-pill.limited {
+      background-color: rgba(56, 42, 15, 0.92);
+      color: var(--amber);
+      border-color: #664d1b;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(17, 20, 19, 0.84);
+      border: 1px solid #2e3834;
+      color: #cbd5d0;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-btn.active,
+    .fav-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .product-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .cat-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .rating-label {
+      font-size: 0.78rem;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .product-title-link {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: block;
+      cursor: pointer;
+    }
+
+    .product-title-link:hover {
+      color: var(--gold);
+    }
+
+    .product-specs {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+
+    .product-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #262e2b;
+    }
+
+    .price-now {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .price-old {
+      display: block;
+      font-size: 0.75rem;
+      color: #7d8a84;
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    .add-btn {
+      background-color: var(--felt-mid);
+      color: #ffffff;
+      border: 1px solid var(--felt-border);
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-main);
+      border-color: var(--gold);
+    }
+
+    /* Page Banner & Workflow Panels */
+    .page-banner {
+      background: linear-gradient(135deg, var(--felt-primary) 0%, var(--bg-main) 100%);
+      padding: 2.15rem 0;
+      border-bottom: 1px solid #222926;
+      text-align: center;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: rgba(11, 41, 30, 0.9);
+      border: 1px solid var(--felt-border);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .page-banner h1 {
+      font-size: 1.85rem;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-banner p {
+      color: #b0bdb7;
+      font-size: 0.94rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--gold);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .cat-intro-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pill-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--felt-mid);
+      color: var(--mint);
+      border: 1px solid var(--felt-border);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .page-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+    }
+
+    .page-container.narrow {
+      max-width: 820px;
+    }
+
+    .checkout-single-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Detail Product View */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    .detail-gallery {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      height: 390px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .detail-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-spec-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .spec-mini {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .spec-mini span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .spec-mini strong {
+      font-size: 0.86rem;
+      color: #ffffff;
+    }
+
+    .detail-title {
+      font-size: 1.85rem;
+      color: #ffffff;
+      margin: 0.45rem 0;
+    }
+
+    .detail-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      padding: 1rem 0;
+      margin: 1rem 0;
+      border-top: 1px solid #262e2b;
+      border-bottom: 1px solid #262e2b;
+    }
+
+    .detail-price-now {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .variant-block {
+      margin-bottom: 1.1rem;
+    }
+
+    .variant-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #cbd5d0;
+      margin-bottom: 0.45rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      background-color: var(--bg-card);
+      color: #cbd5d0;
+      border: 1px solid #2e3834;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background-color: var(--gold);
+      color: var(--bg-main);
+      border-color: var(--gold);
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+      align-items: center;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid #2e3834;
+      border-radius: 6px;
+    }
+
+    .qty-stepper button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 42px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .qty-stepper span {
+      width: 34px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .btn-green-lg {
+      flex: 1;
+      min-width: 150px;
+      background-color: var(--felt-mid);
+      color: #ffffff;
+      border: 1px solid var(--felt-border);
+      padding: 0.72rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-green-lg:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .detail-notice {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background-color: rgba(15, 56, 41, 0.45);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #cbd5d0;
+    }
+
+    /* Cart List Items */
+    .cart-row-item {
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-dark);
+      align-items: center;
+    }
+
+    .cart-row-item:first-child {
+      padding-top: 0;
+    }
+
+    .cart-row-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cart-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #2e3834;
+      background-color: var(--bg-input);
+    }
+
+    .cart-row-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-row-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .cart-row-unit {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .cart-row-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .qty-control-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #2e3834;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-main);
+    }
+
+    .qty-step-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background-color: #222926;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-step-btn:hover {
+      background-color: var(--felt-mid);
+      color: var(--gold);
+    }
+
+    .qty-num-input {
+      width: 44px;
+      height: 30px;
+      border: none;
+      border-left: 1px solid #2e3834;
+      border-right: 1px solid #2e3834;
+      background-color: var(--bg-main);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .cart-row-subtotal {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .cart-row-item {
+        grid-template-columns: 64px 1fr;
+      }
+      .cart-thumb {
+        width: 64px;
+        height: 64px;
+      }
+      .cart-row-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 0.52rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #2e3834;
+      background-color: var(--bg-main);
+      color: #ffffff;
+      font-size: 0.85rem;
+    }
+
+    .promo-row input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Checkout Stack Form & Phone Split */
+    .checkout-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .checkout-brand-intro {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkout-brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37, #a67c00);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .checkout-brand-intro h2 {
+      margin: 0 0 0.2rem 0;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .checkout-brand-intro p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stack-form .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .stack-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+      color: #cbd5d0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #2e3834;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #ffffff;
+      background-color: var(--bg-main);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phone-split-group {
+      display: flex;
+      align-items: stretch;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-main);
+    }
+
+    .phone-split-group:focus-within {
+      border-color: var(--gold);
+    }
+
+    .phone-country-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 0.85rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: #151918;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .phone-input-inner {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      padding-left: 0.75rem;
+    }
+
+    .phone-prefix {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .phone-input-inner input {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding-left: 0 !important;
+      width: 100%;
+    }
+
+    .confirm-check-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      margin: 1.25rem 0;
+    }
+
+    .confirm-check-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .confirm-check-left input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .summary-compact-box {
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.22);
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row strong {
+      color: var(--text-light);
+    }
+
+    .summary-row.discount strong {
+      color: var(--mint);
+    }
+
+    .summary-divider {
+      border: none;
+      border-top: 1px solid var(--border-dark);
+      margin: 0.9rem 0;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .checkout-terms-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* Status Badges & QRIS */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .status-pending {
+      background-color: rgba(252, 211, 77, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(252, 211, 77, 0.4);
+    }
+
+    .status-paid {
+      background-color: rgba(110, 231, 183, 0.14);
+      color: var(--mint);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+    }
+
+    .status-rejected {
+      background-color: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      animation: pulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .qris-box {
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .qris-frame {
+      background-color: #ffffff;
+      color: #18181b;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem auto;
+      display: inline-block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .qris-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #e4e4e7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #27272a;
+    }
+
+    .qris-logo {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: #0b291e;
+    }
+
+    .qris-nmid {
+      font-size: 0.74rem;
+      color: #52525b;
+      margin-top: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .qris-amount {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0.35rem 0;
+    }
+
+    .realtime-banner {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      text-align: left;
+      border: 1px solid #2e3834;
+      background-color: var(--bg-main);
+      color: #cbd5d0;
+    }
+
+    .realtime-banner.paid {
+      background-color: rgba(15, 56, 41, 0.65);
+      border-color: var(--felt-border);
+      color: var(--mint);
+    }
+
+    .realtime-banner.rejected {
+      background-color: rgba(127, 29, 29, 0.35);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Tables & Simulator Cards */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.82rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-dark);
+      vertical-align: middle;
+    }
+
+    table.data-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      background-color: var(--bg-input);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sim-tx-card {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.7rem;
+    }
+
+    .sim-tx-card.highlight {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .btn-sim-approve {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 0.48rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-sim-approve:hover {
+      background-color: #15803d;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    /* Service Strip & Footer */
+    .service-strip {
+      background-color: #151a18;
+      border-top: 1px solid #242c29;
+      border-bottom: 1px solid #242c29;
+      padding: 2.25rem 0;
+      margin-top: auto;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      gap: 0.95rem;
+      align-items: flex-start;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background-color: var(--felt-primary);
+      border: 1px solid var(--felt-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .service-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      background-color: var(--bg-dark);
+      padding: 2.25rem 0 1.4rem;
+      color: #7d8a84;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #1e2422;
+    }
+
+    .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-brand span {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.2rem;
+      font-size: 0.8rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--felt-primary);
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .detail-grid,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .top-bar,
+      .site-header,
+      .ticker-strip,
+      .page-banner,
+      .service-strip,
+      .site-footer,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #111111 !important;
+      }
+      .panel {
+        background-color: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP BAR DI ATAS WEB UTAMA: IKON INSTAGRAM, YOUTUBE & WHATSAPP + SIMULATOR QRIS -->
+  <div id="site-header-root"></div>
+
+  <!-- 2. KONTEN UTAMA DINAMIS (KATALOG, KATEGORI, DETAIL, CART, CHECKOUT, PAYMENT, SIMULATOR, HISTORY, THANK-YOU) -->
+  <main id="main-content"></main>
+
+  <!-- 3. SERVICE STRIP & FOOTER -->
+  <div id="site-footer-root"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const IMAGE_FOLDER = "Tongkat Billiard";
+      const CART_KEY = "ps_cart_v1";
+      const FAVS_KEY = "ps_favs_v1";
+      const PROMO_KEY = "ps_promo_v1";
+      const ORDERS_KEY = "ps_orders_v1";
+      const CHANNEL_NAME = "prostroke_billiard_realtime_v1";
+      const STORE_WA = "6281234567890";
+
+      const kategoriBilliard = [
+        {
+          id: "custom-play",
+          namaNav: "Custom Play",
+          judul: "Custom Play Cue Series",
+          deskripsi: "Tongkat custom dengan inlay maple, ebony, dan turquoise yang dirancang untuk pukulan harian maupun turnamen.",
+          cue: [
+            { id: 1, name: "Vortex Custom Series 01", image: "Custom_billiard_cue_02ce6446.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "Radial", material: "Canadian Maple", price: 4500000, oldPrice: 4950000, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 2, name: "Royal Inlay Maple 02", image: "Custom_billiard_cue_449213b8.jpg", tip: "12.4 mm", weight: "19.2 oz", joint: "Uni-Loc", material: "Hard Maple & Ebony", price: 5200000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 3, name: "Obsidian Point Cue 03", image: "Custom_billiard_cue_c4261d68.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "3/8x10", material: "Turquoise & Maple", price: 5850000, oldPrice: 6300000, rating: 5.0, status: "Stok Terbatas", limited: true },
+            { id: 11, name: "Silver Ring Custom 11", image: "Custom_billiard_cue_for_catalog_1ea1f7d3.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "Radial", material: "Maple & Silver Ring", price: 4650000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 12, name: "Imperial 6-Point 12", image: "Custom_billiard_cue_for_catalog_22fa7ef1.jpg", tip: "12.5 mm", weight: "19.2 oz", joint: "3/8x10", material: "6-Point Sharp Inlay", price: 5950000, oldPrice: null, rating: 4.9, status: "Stok Terbatas", limited: true },
+            { id: 16, name: "Crimson Edge 16", image: "Custom_billiard_cue_for_catalog_3b8ba64a.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "Uni-Loc", material: "Red Veneer & Ebony", price: 5350000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 20, name: "Billiard Prestige 20", image: "Custom_billiard_cue_for_catalog_a2b68c65.jpg", tip: "12.5 mm", weight: "19.4 oz", joint: "5/16x18", material: "Irish Linen Wrap", price: 4450000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 22, name: "Golden Crest 22", image: "Custom_billiard_cue_for_catalog_b2ab08f5.jpg", tip: "12.5 mm", weight: "19.2 oz", joint: "Radial", material: "Gold Ring & Maple", price: 5150000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false }
+          ]
+        },
+        {
+          id: "pro-series",
+          namaNav: "Pro Series",
+          judul: "Pro Tournament & Low Deflection",
+          deskripsi: "Dilengkapi shaft Low Deflection berdiameter presisi untuk kontrol spin dan akurasi tembakan jarak jauh.",
+          cue: [
+            { id: 4, name: "Apex Catalog Edition 04", image: "Custom_billiard_cue_catalog_photo_3a62e815.jpg", tip: "12.25 mm", weight: "18.8 oz", joint: "Radial", material: "Low Deflection Maple", price: 6100000, oldPrice: null, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 5, name: "Grandmaster Gold 05", image: "Custom_billiard_cue_catalog_photo_dd25ab0f.jpg", tip: "12.5 mm", weight: "19.5 oz", joint: "5/16x14", material: "Rosewood & Maple", price: 4900000, oldPrice: 5400000, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 15, name: "Mirage Pro Line 15", image: "Custom_billiard_cue_for_catalog_38b33cce.jpg", tip: "12.25 mm", weight: "18.9 oz", joint: "Radial", material: "Pro Taper Shaft", price: 5600000, oldPrice: null, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 21, name: "Velocity Tournament 21", image: "Custom_billiard_cue_for_catalog_b0b1cef0.jpg", tip: "12.25 mm", weight: "19.0 oz", joint: "Uni-Loc", material: "Low Deflection Pro", price: 5750000, oldPrice: 6200000, rating: 4.9, status: "Tersedia", limited: false }
+          ]
+        },
+        {
+          id: "collector",
+          namaNav: "Collector",
+          judul: "Collector & Handcrafted Inlay",
+          deskripsi: "Edisi kolektor dengan detail inlay rumit berbahan Abalone, Cocobolo, dan Ebony pilihan.",
+          cue: [
+            { id: 6, name: "Heritage Display 06", image: "Custom_billiard_cue_displayed_1dd74f5e.jpg", tip: "12.75 mm", weight: "19.0 oz", joint: "Brass Pin", material: "Linen Wrap Classic", price: 6750000, oldPrice: null, rating: 5.0, status: "Stok Terbatas", limited: true },
+            { id: 7, name: "Sovereign Wrap 07", image: "Custom_billiard_cue_displayed_5166e83f.jpg", tip: "12.5 mm", weight: "19.3 oz", joint: "Uni-Loc", material: "Textured Leather Grip", price: 5400000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 8, name: "Emerald Crown 08", image: "Custom_billiard_cue_displayed_b7118a8b.jpg", tip: "12.4 mm", weight: "19.0 oz", joint: "Radial", material: "Green Veneer Inlay", price: 6300000, oldPrice: 6850000, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 17, name: "Artisan Ivory-Style 17", image: "Custom_billiard_cue_for_catalog_4c6fa4a6.jpg", tip: "12.4 mm", weight: "19.1 oz", joint: "3/8x10", material: "Handcrafted Inlay", price: 7400000, oldPrice: 7900000, rating: 5.0, status: "Stok Terbatas", limited: true },
+            { id: 23, name: "Monarch 8-Point 23", image: "Custom_billiard_cue_for_catalog_c14de881.jpg", tip: "12.4 mm", weight: "19.0 oz", joint: "3/8x10", material: "Cocobolo & Ebony", price: 6600000, oldPrice: null, rating: 4.9, status: "Stok Terbatas", limited: true }
+          ]
+        },
+        {
+          id: "carbon-break",
+          namaNav: "Carbon & Break",
+          judul: "Carbon Core & Break Power Cue",
+          deskripsi: "Konstruksi Carbon Fiber kaku dengan transfer tenaga maksimal untuk break bertenaga maupun play shot stabil.",
+          cue: [
+            { id: 9, name: "Stealth Strike 09", image: "Custom_billiard_cue_for_catalog_08e04600.jpg", tip: "12.4 mm", weight: "19.0 oz", joint: "Quick Release", material: "Carbon Core Composite", price: 7100000, oldPrice: null, rating: 5.0, status: "Tersedia", limited: false },
+            { id: 13, name: "Titan Force 13", image: "Custom_billiard_cue_for_catalog_2ebb5a70.jpg", tip: "13.0 mm", weight: "20.0 oz", joint: "Uni-Loc", material: "Heavy Break Maple", price: 4300000, oldPrice: 4700000, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 19, name: "Shadow Carbon 19", image: "Custom_billiard_cue_for_catalog_86b7dce7.jpg", tip: "12.4 mm", weight: "19.0 oz", joint: "Radial", material: "Full Carbon Matte", price: 6900000, oldPrice: null, rating: 5.0, status: "Tersedia", limited: false }
+          ]
+        },
+        {
+          id: "classic-wood",
+          namaNav: "Classic Wood",
+          judul: "Classic Wood Play Cue",
+          deskripsi: "Menonjolkan serat alami kayu Mahogany, Curly Maple, dan Selected Ash dengan rasa pukulan tradisional.",
+          cue: [
+            { id: 10, name: "Mahogany Precision 10", image: "Custom_billiard_cue_for_catalog_0e081528.jpg", tip: "12.75 mm", weight: "19.5 oz", joint: "5/16x18", material: "Selected Mahogany", price: 3750000, oldPrice: 4100000, rating: 4.7, status: "Tersedia", limited: false },
+            { id: 14, name: "Amber Wood Cue 14", image: "Custom_billiard_cue_for_catalog_326eb45a.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "5/16x14", material: "Curly Maple", price: 4800000, oldPrice: null, rating: 4.7, status: "Tersedia", limited: false },
+            { id: 18, name: "Nordic Ash Cue 18", image: "Custom_billiard_cue_for_catalog_58994981.jpg", tip: "12.5 mm", weight: "18.5 oz", joint: "Brass", material: "Selected Ash Wood", price: 3550000, oldPrice: null, rating: 4.7, status: "Tersedia", limited: false }
+          ]
+        },
+        {
+          id: "studio-signature",
+          namaNav: "Signature",
+          judul: "Studio & Signature Series",
+          deskripsi: "Lini flagship ProStroke Billiard dengan finishing premium dan keseimbangan bobot standar kejuaraan.",
+          cue: [
+            { id: 24, name: "Midnight Velvet 24", image: "Custom_billiard_cue_on_background_1a1ff74c.jpg", tip: "12.5 mm", weight: "19.0 oz", joint: "Uni-Loc", material: "Textured Leather Grip", price: 4950000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 25, name: "Walnut Classic 25", image: "Custom_billiard_cue_on_background_89060ad2.jpg", tip: "12.75 mm", weight: "19.5 oz", joint: "5/16x14", material: "Dark Walnut", price: 3900000, oldPrice: 4250000, rating: 4.7, status: "Tersedia", limited: false },
+            { id: 26, name: "Cobalt Strike 26", image: "Custom_billiard_cue_on_background_a14b26b1.jpg", tip: "12.4 mm", weight: "19.0 oz", joint: "Radial", material: "Blue Pearl Inlay", price: 5450000, oldPrice: null, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 27, name: "Zenith Maple Pro 27", image: "Custom_billiard_cue_on_background_a8b1883c.jpg", tip: "12.5 mm", weight: "18.8 oz", joint: "3/8x10", material: "AAA Birdseye Maple", price: 5800000, oldPrice: null, rating: 4.9, status: "Tersedia", limited: false },
+            { id: 28, name: "Onyx & Brass 28", image: "Custom_billiard_cue_on_background_edc20a43.jpg", tip: "12.5 mm", weight: "19.2 oz", joint: "Brass Pin", material: "Sleek Black Finish", price: 4700000, oldPrice: null, rating: 4.8, status: "Tersedia", limited: false },
+            { id: 29, name: "Masterpiece Signature 29", image: "Custom_billiard_cue_photorealist._75336355.jpg", tip: "12.25 mm", weight: "19.0 oz", joint: "Radial", material: "Limited Custom Build", price: 7800000, oldPrice: 8500000, rating: 5.0, status: "Stok Terbatas", limited: true },
+            { id: 30, name: "Champion Legacy 30", image: "Custom_billiard_cue_photo_8e3036ea.jpg", tip: "12.5 mm", weight: "19.3 oz", joint: "Uni-Loc", material: "Pro Balance Weight", price: 6200000, oldPrice: null, rating: 4.9, status: "Tersedia", limited: false }
+          ]
+        }
+      ];
+
+      // Realtime BroadcastChannel + localStorage Sync
+      let channel = null;
+      if (typeof BroadcastChannel !== "undefined") {
+        try {
+          channel = new BroadcastChannel(CHANNEL_NAME);
+        } catch (_) {
+          channel = null;
+        }
+      }
+
+      function broadcastEvent(type, payload) {
+        if (channel) {
+          try {
+            channel.postMessage({ type: type, payload: payload, ts: Date.now() });
+          } catch (_) {}
+        }
+      }
+
+      function onRealtimeUpdate(callback) {
+        window.addEventListener("storage", function (e) {
+          if (e.key === ORDERS_KEY || e.key === CART_KEY || e.key === FAVS_KEY || e.key === PROMO_KEY) {
+            callback({ source: "storage", key: e.key });
+          }
+        });
+        if (channel) {
+          channel.addEventListener("message", function (e) {
+            callback({ source: "broadcast", data: e.data });
+          });
+        }
+      }
+
+      function formatRupiah(amount) {
+        return "Rp " + (Number(amount) || 0).toLocaleString("id-ID");
+      }
+
+      function formatWaktu(isoString) {
+        if (!isoString) return "-";
+        return new Date(isoString).toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getImageUrl(filename) {
+        return IMAGE_FOLDER + "/" + filename;
+      }
+
+      function handleImgError(imgEl, originalFile) {
+        const step = parseInt(imgEl.dataset.fallbackStep || "0", 10);
+        if (step === 0 && originalFile.includes("…")) {
+          imgEl.dataset.fallbackStep = "1";
+          imgEl.src = IMAGE_FOLDER + "/" + originalFile.replace("…", ".");
+        } else if (step <= 1 && originalFile.includes("._")) {
+          imgEl.dataset.fallbackStep = "2";
+          imgEl.src = IMAGE_FOLDER + "/" + originalFile.replace("._", "_");
+        } else if (step <= 2) {
+          imgEl.dataset.fallbackStep = "3";
+          imgEl.src = IMAGE_FOLDER + "/Custom_billiard_cue_photo_8e3036ea.jpg";
+        } else {
+          imgEl.onerror = null;
+        }
+      }
+
+      function getAllCues() {
+        const list = [];
+        kategoriBilliard.forEach(function (kat) {
+          kat.cue.forEach(function (item) {
+            list.push(Object.assign({}, item, {
+              kategoriId: kat.id,
+              kategoriNama: kat.namaNav,
+              kategoriJudul: kat.judul,
+              kategoriDeskripsi: kat.deskripsi
+            }));
+          });
+        });
+        return list;
+      }
+
+      function getCueById(id) {
+        const numId = parseInt(id, 10);
+        return getAllCues().find(function (c) { return c.id === numId; });
+      }
+
+      // Favorites
+      function getFavorites() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(FAVS_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function toggleFavorite(cueId) {
+        const id = parseInt(cueId, 10);
+        let favs = getFavorites();
+        let added = false;
+        if (favs.includes(id)) {
+          favs = favs.filter(function (f) { return f !== id; });
+        } else {
+          favs.push(id);
+          added = true;
+        }
+        localStorage.setItem(FAVS_KEY, JSON.stringify(favs));
+        broadcastEvent("FAVS_UPDATED", { count: favs.length });
+        updateHeaderBadges();
+        return added;
+      }
+
+      // Promo
+      function getPromoCode() {
+        return localStorage.getItem(PROMO_KEY) || "";
+      }
+
+      function applyPromoCode(code) {
+        const clean = String(code || "").trim().toUpperCase();
+        if (clean === "PROSTROKE10") {
+          localStorage.setItem(PROMO_KEY, "PROSTROKE10");
+          broadcastEvent("PROMO_UPDATED", { code: "PROSTROKE10" });
+          return { valid: true, rate: 0.1, code: "PROSTROKE10" };
+        }
+        localStorage.removeItem(PROMO_KEY);
+        broadcastEvent("PROMO_UPDATED", { code: "" });
+        return { valid: false, rate: 0, code: "" };
+      }
+
+      function getPromoRate() {
+        return getPromoCode() === "PROSTROKE10" ? 0.1 : 0;
+      }
+
+      // Cart
+      function getCart() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        broadcastEvent("CART_UPDATED", { count: getCartCount() });
+        updateHeaderBadges();
+      }
+
+      function addToCart(cueId, qty, variant, extraPrice) {
+        const cue = getCueById(cueId);
+        if (!cue) return null;
+        const addQty = Math.max(1, parseInt(qty, 10) || 1);
+        const chosenVariant = variant || (cue.tip + " / " + cue.weight + " / Standard Softcase");
+        const extra = Number(extraPrice) || 0;
+        const key = cue.id + "::" + chosenVariant;
+
+        const cart = getCart();
+        const existing = cart.find(function (c) { return c.key === key; });
+        if (existing) {
+          existing.qty += addQty;
+        } else {
+          cart.push({
+            key: key,
+            id: cue.id,
+            name: cue.name,
+            image: cue.image,
+            kategoriNama: cue.kategoriNama,
+            variant: chosenVariant,
+            basePrice: cue.price,
+            extraPrice: extra,
+            unitPrice: cue.price + extra,
+            qty: addQty
+          });
+        }
+        saveCart(cart);
+        return cart;
+      }
+
+      function updateCartQty(itemKey, newQty) {
+        const qty = parseInt(newQty, 10);
+        if (isNaN(qty) || qty < 1) return removeFromCart(itemKey);
+        const cart = getCart();
+        const item = cart.find(function (c) { return c.key === itemKey; });
+        if (item) {
+          item.qty = Math.min(99, qty);
+          saveCart(cart);
+        }
+        return cart;
+      }
+
+      function removeFromCart(itemKey) {
+        const cart = getCart().filter(function (c) { return c.key !== itemKey; });
+        saveCart(cart);
+        return cart;
+      }
+
+      function clearCart() {
+        saveCart([]);
+      }
+
+      function getCartCount() {
+        return getCart().reduce(function (sum, item) {
+          return sum + (parseInt(item.qty, 10) || 0);
+        }, 0);
+      }
+
+      function getCartTotals(shippingCost) {
+        const cart = getCart();
+        const subtotal = cart.reduce(function (sum, item) {
+          return sum + item.unitPrice * item.qty;
+        }, 0);
+        const promoCode = getPromoCode();
+        const discount = Math.round(subtotal * getPromoRate());
+        const ongkir = cart.length > 0 ? (typeof shippingCost === "number" ? shippingCost : 35000) : 0;
+        const grandTotal = Math.max(0, subtotal - discount + ongkir);
+        return {
+          subtotal: subtotal,
+          discount: discount,
+          promoCode: promoCode,
+          ongkir: ongkir,
+          grandTotal: grandTotal
+        };
+      }
+
+      // Orders
+      function getOrders() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveOrders(orders) {
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      }
+
+      function getOrderById(orderId) {
+        return getOrders().find(function (o) { return o.id === orderId; });
+      }
+
+      function generateOrderId() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return "INV-PS-" + y + m + d + "-" + rand;
+      }
+
+      function createOrder(customer, shippingMethod) {
+        const cart = getCart();
+        if (cart.length === 0) return null;
+        const ongkir = shippingMethod === "pickup" ? 0 : 35000;
+        const totals = getCartTotals(ongkir);
+        const orderId = generateOrderId();
+
+        const order = {
+          id: orderId,
+          createdAt: new Date().toISOString(),
+          paidAt: null,
+          rejectedAt: null,
+          status: "PENDING",
+          paymentMethod: "QRIS",
+          qrisRef: "QRIS" + Date.now().toString().slice(-8),
+          approvalRef: null,
+          shippingMethod: shippingMethod === "pickup"
+            ? "Ambil di Showroom (Jakarta Pusat)"
+            : "Kurir Khusus + Packing Pipa PVC",
+          customer: {
+            nama: customer.nama,
+            telepon: customer.telepon,
+            alamat: customer.alamat,
+            kota: customer.kota,
+            catatan: customer.catatan || ""
+          },
+          items: cart.map(function (c) {
+            return {
+              id: c.id,
+              name: c.name,
+              image: c.image,
+              variant: c.variant,
+              unitPrice: c.unitPrice,
+              qty: c.qty,
+              subtotal: c.unitPrice * c.qty
+            };
+          }),
+          subtotal: totals.subtotal,
+          promoCode: totals.promoCode,
+          discount: totals.discount,
+          ongkir: totals.ongkir,
+          grandTotal: totals.grandTotal
+        };
+
+        const orders = getOrders();
+        orders.unshift(order);
+        saveOrders(orders);
+        clearCart();
+        broadcastEvent("ORDER_CREATED", { orderId: order.id });
+        return order;
+      }
+
+      function updateOrderStatus(orderId, newStatus) {
+        const orders = getOrders();
+        const order = orders.find(function (o) { return o.id === orderId; });
+        if (!order) return null;
+        order.status = newStatus;
+        if (newStatus === "PAID") {
+          order.paidAt = new Date().toISOString();
+          order.approvalRef = "APR-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+        } else if (newStatus === "REJECTED") {
+          order.rejectedAt = new Date().toISOString();
+        }
+        saveOrders(orders);
+        broadcastEvent("ORDER_STATUS_CHANGED", { orderId: order.id, status: newStatus });
+        updateHeaderBadges();
+        return order;
+      }
+
+      function renderStatusBadge(status) {
+        if (status === "PAID") {
+          return '<span class="status-badge status-paid">&#10003; Paid / Lunas</span>';
+        }
+        if (status === "REJECTED") {
+          return '<span class="status-badge status-rejected">&#10005; Ditolak</span>';
+        }
+        return '<span class="status-badge status-pending"><span class="pulse-dot"></span> Menunggu Bayar</span>';
+      }
+
+      // Deterministic Dummy QRIS SVG Generator
+      function generateDummyQrisSvg(seedText) {
+        const size = 25;
+        const cell = 8;
+        const quiet = 16;
+        const totalPx = size * cell + quiet * 2;
+        let hash = 2166136261;
+        const text = String(seedText || "PROSTROKE-BILLIARD-QRIS");
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        function nextBit() {
+          hash ^= hash << 13;
+          hash ^= hash >>> 17;
+          hash ^= hash << 5;
+          return (hash >>> 0) % 2 === 1;
+        }
+        const grid = Array.from({ length: size }, function () { return Array(size).fill(false); });
+        const reserved = Array.from({ length: size }, function () { return Array(size).fill(false); });
+
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              reserved[rr][cc] = true;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inOuter && (onBorder || inInner);
+            }
+          }
+        }
+        function placeAlignment(r0, c0) {
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              reserved[rr][cc] = true;
+              grid[rr][cc] = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            }
+          }
+        }
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+        placeAlignment(size - 7, size - 7);
+
+        for (let i = 8; i < size - 8; i++) {
+          reserved[6][i] = true;
+          reserved[i][6] = true;
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+        for (let r = 10; r <= 14; r++) {
+          for (let c = 10; c <= 14; c++) {
+            reserved[r][c] = true;
+            grid[r][c] = false;
+          }
+        }
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!reserved[r][c]) grid[r][c] = nextBit();
+          }
+        }
+        let rects = "";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c]) {
+              rects += '<rect x="' + (quiet + c * cell) + '" y="' + (quiet + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="#0b291e"/>';
+            }
+          }
+        }
+        const cx = totalPx / 2, cy = totalPx / 2;
+        return (
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + totalPx + '" height="' + totalPx + '" viewBox="0 0 ' + totalPx + " " + totalPx + '" role="img" aria-label="Kode QRIS ProStroke Billiard">' +
+          '<rect width="100%" height="100%" fill="#ffffff"/>' +
+          rects +
+          '<rect x="' + (cx - 24) + '" y="' + (cy - 13) + '" width="48" height="26" rx="4" fill="#ffffff" stroke="#0b291e" stroke-width="1.5"/>' +
+          '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0b291e">QRIS</text>' +
+          "</svg>"
+        );
+      }
+
+      // Header dengan Ikon Instagram, YouTube, dan WhatsApp di Atas Web Utama
+      function renderHeader(activePage, activeCatId) {
+        const holder = document.getElementById("site-header-root");
+        if (!holder) return;
+
+        const cartCount = getCartCount();
+        const favCount = getFavorites().length;
+        const pendingCount = getOrders().filter(function (o) { return o.status === "PENDING"; }).length;
+
+        const catLinks = kategoriBilliard.map(function (k) {
+          const isActive = activePage === "kategori" && activeCatId === k.id;
+          return '<a class="nav-link ' + (isActive ? "active" : "") + '" data-route="kategori" data-cat="' + k.id + '">' + escapeHtml(k.namaNav) + "</a>";
+        }).join("");
+
+        const tickerItems =
+          kategoriBilliard.map(function (k) {
+            return '<span class="ticker-item">' + escapeHtml(k.namaNav) + " &bull;</span>";
+          }).join("") +
+          '<span class="ticker-item">Gratis Packing Pipa PVC &bull;</span>' +
+          '<span class="ticker-item">Kode Promo: PROSTROKE10 (Diskon 10%) &bull;</span>' +
+          '<span class="ticker-item">Pembayaran Instan QRIS Realtime &bull;</span>';
+
+        holder.innerHTML =
+          '<div class="top-bar">' +
+          '  <div class="container top-bar-inner">' +
+          '    <div><span class="top-highlight">PROSTROKE BILLIARD</span> &bull; Jl. Sudirman No. 88, Jakarta Pusat &bull; Gratis Packing Pipa PVC</div>' +
+          '    <div class="top-bar-right">' +
+          '      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="Instagram">' +
+          '        <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>' +
+          '          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>' +
+          '          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>' +
+          '        </svg>' +
+          '        <span>Instagram</span>' +
+          '      </a>' +
+          '      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="YouTube">' +
+          '        <svg viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true">' +
+          '          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>' +
+          '        </svg>' +
+          '        <span>YouTube</span>' +
+          '      </a>' +
+          '      <a href="https://wa.me/' + STORE_WA + '" target="_blank" rel="noopener noreferrer" class="top-social-btn" aria-label="WhatsApp">' +
+          '        <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">' +
+          '          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>' +
+          '        </svg>' +
+          '        <span>WhatsApp</span>' +
+          '      </a>' +
+          '      <button type="button" class="sim-quick-link" data-route="simulator" title="Buka Simulator Approval QRIS">Simulator QRIS &#8599;</button>' +
+          "    </div>" +
+          "  </div>" +
+          "</div>" +
+          '<header class="site-header">' +
+          '  <div class="container header-inner">' +
+          '    <a class="brand" data-route="home" style="cursor:pointer;">' +
+          '      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">' +
+          '        <circle cx="16" cy="16" r="15" fill="#111" stroke="#c9a24d" stroke-width="2"/>' +
+          '        <circle cx="16" cy="16" r="6" fill="#fff"/>' +
+          '        <text x="16" y="19.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#111" font-family="sans-serif">8</text>' +
+          "      </svg>" +
+          '      <div class="brand-title">PROSTROKE <span>BILLIARD</span></div>' +
+          "    </a>" +
+          '    <nav class="main-nav" aria-label="Navigasi Kategori">' +
+          '      <a class="nav-link ' + (activePage === "home" ? "active" : "") + '" data-route="home">Beranda</a>' +
+          "      " + catLinks +
+          "    </nav>" +
+          '    <div class="header-actions">' +
+          '      <button type="button" class="action-pill-btn ' + (activePage === "favorit" ? "active" : "") + '" data-route="favorit">&#9829; Favorit <span class="pill-badge" id="nav-fav-count">' + favCount + "</span></button>" +
+          '      <button type="button" class="action-pill-btn ' + (activePage === "history" ? "active" : "") + '" data-route="history">Riwayat <span class="pill-badge" id="nav-pending-count" style="' + (pendingCount > 0 ? "" : "display:none;") + '">' + pendingCount + "</span></button>" +
+          '      <button type="button" class="cart-btn ' + (activePage === "cart" || activePage === "checkout" ? "active" : "") + '" data-route="cart">Keranjang <span class="cart-badge" id="nav-cart-count">' + cartCount + "</span></button>" +
+          "    </div>" +
+          "  </div>" +
+          "</header>" +
+          '<div class="ticker-strip" aria-hidden="true">' +
+          '  <div class="ticker-track">' + tickerItems + tickerItems + "</div>" +
+          "</div>";
+      }
+
+      function updateHeaderBadges() {
+        const cartEl = document.getElementById("nav-cart-count");
+        if (cartEl) cartEl.textContent = String(getCartCount());
+        const favEl = document.getElementById("nav-fav-count");
+        if (favEl) favEl.textContent = String(getFavorites().length);
+        const pendEl = document.getElementById("nav-pending-count");
+        if (pendEl) {
+          const pendingCount = getOrders().filter(function (o) { return o.status === "PENDING"; }).length;
+          pendEl.textContent = String(pendingCount);
+          pendEl.style.display = pendingCount > 0 ? "inline-block" : "none";
+        }
+      }
+
+      function renderFooter() {
+        const holder = document.getElementById("site-footer-root");
+        if (!holder) return;
+        holder.innerHTML =
+          '<section class="service-strip no-print">' +
+          '  <div class="container service-grid">' +
+          '    <div class="service-card">' +
+          '      <div class="service-icon">&#10003;</div>' +
+          '      <div>' +
+          '        <h3>Garansi 100% Lurus</h3>' +
+          '        <p>Setiap shaft melewati uji rolling datar sebelum pengiriman. Tukar baru jika diterima bengkok.</p>' +
+          "      </div>" +
+          "    </div>" +
+          '    <div class="service-card">' +
+          '      <div class="service-icon">&#9881;</div>' +
+          '      <div>' +
+          '        <h3>Gratis Packing Pipa PVC</h3>' +
+          '        <p>Perlindungan maksimal dengan pipa PVC tebal dan joint protector bawaan untuk pengiriman seluruh Indonesia.</p>' +
+          "      </div>" +
+          "    </div>" +
+          '    <div class="service-card">' +
+          '      <div class="service-icon">&#9889;</div>' +
+          '      <div>' +
+          '        <h3>Pembayaran Instan QRIS</h3>' +
+          '        <p>Checkout mudah dengan verifikasi pembayaran QRIS otomatis secara realtime dan riwayat transaksi tersimpan.</p>' +
+          "      </div>" +
+          "    </div>" +
+          "  </div>" +
+          "</section>" +
+          '<footer class="site-footer" id="kontak">' +
+          '  <div class="container">' +
+          '    <div class="footer-grid">' +
+          '      <div>' +
+          '        <div class="footer-brand">PROSTROKE <span>BILLIARD</span></div>' +
+          '        <p>Jl. Sudirman No. 88, Jakarta Pusat &bull; Buka Setiap Hari: 10.00 - 21.00 WIB</p>' +
+          "      </div>" +
+          '      <div style="text-align:right;">' +
+          '        <p style="color:#cbd5d0; font-weight:600;">Webstore &amp; Pembayaran QRIS Realtime</p>' +
+          '        <p><a data-route="history" style="color:var(--gold); text-decoration:none; cursor:pointer;">Riwayat Transaksi</a> &bull; <a data-route="simulator" style="color:var(--mint); text-decoration:none; cursor:pointer;">QRIS Approve Simulator</a></p>' +
+          "      </div>" +
+          "    </div>" +
+          '    <div class="footer-bottom">&copy; 2026 ProStroke Billiard Store. Seluruh hak cipta dilindungi.</div>' +
+          "  </div>" +
+          "</footer>";
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        let el = document.getElementById("ps-toast");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "ps-toast";
+          el.className = "toast";
+          document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      window.PSStore = {
+        IMAGE_FOLDER: IMAGE_FOLDER,
+        STORE_WA: STORE_WA,
+        kategoriBilliard: kategoriBilliard,
+        getAllCues: getAllCues,
+        getCueById: getCueById,
+        getImageUrl: getImageUrl,
+        handleImgError: handleImgError,
+        formatRupiah: formatRupiah,
+        formatWaktu: formatWaktu,
+        escapeHtml: escapeHtml,
+        getFavorites: getFavorites,
+        toggleFavorite: toggleFavorite,
+        getPromoCode: getPromoCode,
+        applyPromoCode: applyPromoCode,
+        getCart: getCart,
+        addToCart: addToCart,
+        updateCartQty: updateCartQty,
+        removeFromCart: removeFromCart,
+        clearCart: clearCart,
+        getCartCount: getCartCount,
+        getCartTotals: getCartTotals,
+        getOrders: getOrders,
+        getOrderById: getOrderById,
+        createOrder: createOrder,
+        updateOrderStatus: updateOrderStatus,
+        renderStatusBadge: renderStatusBadge,
+        generateDummyQrisSvg: generateDummyQrisSvg,
+        renderHeader: renderHeader,
+        renderFooter: renderFooter,
+        updateHeaderBadges: updateHeaderBadges,
+        showToast: showToast,
+        onRealtimeUpdate: onRealtimeUpdate
+      };
+
+      /* ============================================================
+         ROUTER TERPADU UNTUK SEMUA HALAMAN:
+         home | kategori | produk | favorit | cart | checkout |
+         payment | simulator | history | thank-you
+         ============================================================ */
+      const store = window.PSStore;
+      const allCues = store.getAllCues();
+      const mainEl = document.getElementById("main-content");
+      let activeTimers = [];
+
+      function clearTimers() {
+        activeTimers.forEach(function (t) { clearInterval(t); });
+        activeTimers = [];
+      }
+
+      function navigate(route, paramsObj) {
+        clearTimers();
+        const url = new URL(window.location.href);
+        url.search = "";
+        if (route && route !== "home") url.searchParams.set("view", route);
+        if (paramsObj) {
+          Object.keys(paramsObj).forEach(function (k) {
+            if (paramsObj[k] !== undefined && paramsObj[k] !== null) {
+              url.searchParams.set(k, paramsObj[k]);
+            }
+          });
+        }
+        window.history.pushState({}, "", url.toString());
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderCurrentRoute();
+      }
+
+      function getQtyInCartByCueId(cueId) {
+        return store.getCart().reduce(function (sum, item) {
+          return item.id === cueId ? sum + item.qty : sum;
+        }, 0);
+      }
+
+      function renderCueCard(cue) {
+        const isFav = store.getFavorites().includes(cue.id);
+        const badgeClass = cue.limited ? "stock-pill limited" : "stock-pill";
+        const imgSrc = store.getImageUrl(cue.image);
+        const specsText = "Tip: " + cue.tip + " | Berat: " + cue.weight + " | Joint: " + cue.joint + " | " + cue.material;
+        const inCart = getQtyInCartByCueId(cue.id);
+        const btnLabel = inCart > 0 ? "+ Tambah (" + inCart + ")" : "+ Beli";
+
+        return (
+          '<article class="product-card">' +
+          '  <div class="product-media" data-route="produk" data-id="' + cue.id + '">' +
+          '    <img src="' + store.escapeHtml(imgSrc) + '" alt="' + store.escapeHtml(cue.name) + '" loading="lazy" onerror="PSStore.handleImgError(this, \'' + store.escapeHtml(cue.image) + '\')">' +
+          '    <button class="fav-btn ' + (isFav ? "active" : "") + '" type="button" title="Simpan ke Favorit" data-fav-id="' + cue.id + '">&#9829;</button>' +
+          '    <span class="' + badgeClass + '">' + store.escapeHtml(cue.status) + '</span>' +
+          '  </div>' +
+          '  <div class="product-body">' +
+          '    <div class="meta-row">' +
+          '      <span class="cat-label">' + store.escapeHtml(cue.kategoriNama) + '</span>' +
+          '      <span class="rating-label">&#9733; ' + cue.rating.toFixed(1) + '</span>' +
+          '    </div>' +
+          '    <div class="product-title-link" data-route="produk" data-id="' + cue.id + '">' + store.escapeHtml(cue.name) + '</div>' +
+          '    <p class="product-specs">' + store.escapeHtml(specsText) + '</p>' +
+          '    <div class="product-foot">' +
+          '      <div class="price-now">' +
+          '        ' + store.formatRupiah(cue.price) +
+          (cue.oldPrice ? '<span class="price-old">' + store.formatRupiah(cue.oldPrice) + '</span>' : '') +
+          '      </div>' +
+          '      <button class="add-btn" type="button" data-quick-add="' + cue.id + '">' + btnLabel + '</button>' +
+          '    </div>' +
+          '  </div>' +
+          '</article>'
+        );
+      }
+
+      // VIEW 1: BERANDA & KATALOG
+      function renderHomeView() {
+        store.renderHeader("home");
+        const spotlight = allCues.find(function (c) { return c.id === 29; }) || allCues[0];
+
+        const categoryCardsHTML = store.kategoriBilliard.map(function (kat) {
+          const cover = kat.cue[0];
+          return (
+            '<div class="cat-card" data-route="kategori" data-cat="' + kat.id + '">' +
+            '  <div class="cat-thumb">' +
+            '    <img src="' + store.escapeHtml(store.getImageUrl(cover.image)) + '" alt="' + store.escapeHtml(kat.namaNav) + '" onerror="PSStore.handleImgError(this, \'' + store.escapeHtml(cover.image) + '\')">' +
+            '  </div>' +
+            '  <div>' +
+            '    <h3>' + store.escapeHtml(kat.namaNav) + '</h3>' +
+            '    <span>' + kat.cue.length + ' Tongkat</span>' +
+            '  </div>' +
+            '</div>'
+          );
+        }).join("");
+
+        const categoryOptions = store.kategoriBilliard.map(function (k) {
+          return '<option value="' + k.id + '">' + store.escapeHtml(k.namaNav) + '</option>';
+        }).join("");
+
+        mainEl.innerHTML =
+          '<section class="hero">' +
+          '  <div class="container hero-grid">' +
+          '    <div>' +
+          '      <div class="hero-badge"><span class="hero-dot"></span> Koleksi Custom 2026 &bull; Ready Stock</div>' +
+          '      <h1>Koleksi Tongkat Billiard <span>Custom &amp; Presisi</span></h1>' +
+          '      <p class="hero-desc">Jelajahi 30 pilihan tongkat billiard berbahan Canadian Maple, Ebony, Ash, hingga Carbon Fiber dengan kalibrasi kelurusan &amp; pembayaran QRIS instan.</p>' +
+          '      <div class="hero-actions">' +
+          '        <a href="#katalog" class="btn-gold">Belanja Sekarang</a>' +
+          '        <button type="button" class="btn-outline" data-route="history">Cek Riwayat &amp; Status QRIS</button>' +
+          '      </div>' +
+          '      <div class="hero-stats">' +
+          '        <div class="stat-item"><strong>30+</strong><span>Model Tongkat</span></div>' +
+          '        <div class="stat-item"><strong>100%</strong><span>QC Kelurusan</span></div>' +
+          '        <div class="stat-item"><strong>QRIS</strong><span>Verifikasi Realtime</span></div>' +
+          '      </div>' +
+          '    </div>' +
+          '    <div class="spotlight-card" data-route="produk" data-id="' + spotlight.id + '">' +
+          '      <div class="spotlight-head">' +
+          '        <span class="spotlight-tag">Spotlight Unggulan</span>' +
+          '        <span class="rating-label">&#9733; ' + spotlight.rating.toFixed(1) + '</span>' +
+          '      </div>' +
+          '      <div class="spotlight-img">' +
+          '        <img src="' + store.escapeHtml(store.getImageUrl(spotlight.image)) + '" alt="' + store.escapeHtml(spotlight.name) + '" onerror="PSStore.handleImgError(this, \'' + store.escapeHtml(spotlight.image) + '\')">' +
+          '      </div>' +
+          '      <div class="cat-label">' + store.escapeHtml(spotlight.kategoriJudul) + '</div>' +
+          '      <div class="spotlight-title">' + store.escapeHtml(spotlight.name) + '</div>' +
+          '      <div class="spotlight-specs">Tip: ' + spotlight.tip + ' | Berat: ' + spotlight.weight + ' | Joint: ' + spotlight.joint + '</div>' +
+          '      <div class="spotlight-foot">' +
+          '        <div>' +
+          '          <strong style="color:#c9a24d; font-size:1.15rem;">' + store.formatRupiah(spotlight.price) + '</strong>' +
+          (spotlight.oldPrice ? '<span class="price-old">' + store.formatRupiah(spotlight.oldPrice) + '</span>' : '') +
+          '        </div>' +
+          '        <span style="font-size:0.84rem; font-weight:700; color:#ffffff;">Pilih Varian &rarr;</span>' +
+          '      </div>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>' +
+          '<section class="section-block" id="kategori">' +
+          '  <div class="container">' +
+          '    <div class="section-header">' +
+          '      <h2>Jelajahi Kategori</h2>' +
+          '      <span>Pilih kategori untuk melihat koleksi khusus</span>' +
+          '    </div>' +
+          '    <div class="category-grid">' + categoryCardsHTML + '</div>' +
+          '  </div>' +
+          '</section>' +
+          '<section class="section-block" id="katalog" style="padding-top:0.5rem;">' +
+          '  <div class="container">' +
+          '    <div class="controls-bar">' +
+          '      <input type="text" id="search-input" class="search-input" placeholder="Cari nama tongkat, bahan kayu, atau tipe joint...">' +
+          '      <select id="category-filter" class="filter-select">' +
+          '        <option value="all">Semua Kategori</option>' +
+          '        ' + categoryOptions +
+          '      </select>' +
+          '      <select id="sort-filter" class="filter-select">' +
+          '        <option value="default">Urutkan: Default</option>' +
+          '        <option value="price-asc">Harga: Terendah</option>' +
+          '        <option value="price-desc">Harga: Tertinggi</option>' +
+          '        <option value="rating-desc">Rating Tertinggi</option>' +
+          '      </select>' +
+          '    </div>' +
+          '    <div class="section-header">' +
+          '      <h2>Katalog Lengkap Tongkat Billiard</h2>' +
+          '      <span id="product-count">Menampilkan ' + allCues.length + ' produk</span>' +
+          '    </div>' +
+          '    <div class="catalog-grid" id="catalog-container"></div>' +
+          '  </div>' +
+          '</section>';
+
+        const searchInput = document.getElementById("search-input");
+        const catSelect = document.getElementById("category-filter");
+        const sortSelect = document.getElementById("sort-filter");
+
+        function refreshCatalog() {
+          const grid = document.getElementById("catalog-container");
+          if (!grid) return;
+          const q = searchInput.value.toLowerCase().trim();
+          const cat = catSelect.value;
+          const sort = sortSelect.value;
+
+          let filtered = allCues.filter(function (c) {
+            const matchCat = cat === "all" || c.kategoriId === cat;
+            const matchText =
+              c.name.toLowerCase().includes(q) ||
+              c.material.toLowerCase().includes(q) ||
+              c.joint.toLowerCase().includes(q) ||
+              c.kategoriNama.toLowerCase().includes(q);
+            return matchCat && matchText;
+          });
+
+          if (sort === "price-asc") filtered.sort(function (a, b) { return a.price - b.price; });
+          if (sort === "price-desc") filtered.sort(function (a, b) { return b.price - a.price; });
+          if (sort === "rating-desc") filtered.sort(function (a, b) { return b.rating - a.rating; });
+
+          document.getElementById("product-count").textContent = "Menampilkan " + filtered.length + " produk";
+          grid.innerHTML = filtered.length
+            ? filtered.map(renderCueCard).join("")
+            : '<p style="color:#9ba8a2;">Produk tidak ditemukan. Coba kata kunci lain.</p>';
+        }
+
+        searchInput.addEventListener("input", refreshCatalog);
+        catSelect.addEventListener("change", refreshCatalog);
+        sortSelect.addEventListener("change", refreshCatalog);
+        refreshCatalog();
+      }
+
+      // VIEW 2: KATEGORI
+      function renderCategoryView(catId) {
+        const katObj = store.kategoriBilliard.find(function (k) { return k.id === catId; }) || store.kategoriBilliard[0];
+        store.renderHeader("kategori", katObj.id);
+        const cues = allCues.filter(function (c) { return c.kategoriId === katObj.id; });
+
+        mainEl.innerHTML =
+          '<section class="page-banner">' +
+          '  <div class="container">' +
+          '    <h1>' + store.escapeHtml(katObj.judul) + '</h1>' +
+          '    <div class="breadcrumb">' +
+          '      <a data-route="home">Beranda</a>' +
+          '      <span>/</span><span>Kategori</span><span>/</span>' +
+          '      <strong style="color:#ffffff;">' + store.escapeHtml(katObj.namaNav) + '</strong>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>' +
+          '<section class="section-block">' +
+          '  <div class="container">' +
+          '    <div class="cat-intro-box">' +
+          '      <p><strong>Tentang ' + store.escapeHtml(katObj.namaNav) + ':</strong> ' + store.escapeHtml(katObj.deskripsi) + '</p>' +
+          '      <span class="pill-count">' + cues.length + ' Model Tersedia</span>' +
+          '    </div>' +
+          '    <div class="catalog-grid">' + cues.map(renderCueCard).join("") + '</div>' +
+          '  </div>' +
+          '</section>';
+      }
+
+      // VIEW 3: FAVORIT
+      function renderFavoritesView() {
+        store.renderHeader("favorit");
+        const favIds = store.getFavorites();
+        const favCues = allCues.filter(function (c) { return favIds.includes(c.id); });
+
+        mainEl.innerHTML =
+          '<section class="page-banner">' +
+          '  <div class="container">' +
+          '    <h1>Tongkat Favorit Anda</h1>' +
+          '    <div class="breadcrumb"><a data-route="home">Beranda</a><span>/</span><strong style="color:#ffffff;">Favorit</strong></div>' +
+          '  </div>' +
+          '</section>' +
+          '<section class="section-block">' +
+          '  <div class="container">' +
+          '    <div class="section-header"><h2>Koleksi Tersimpan</h2><span>' + favCues.length + ' produk favorit</span></div>' +
+          (favCues.length
+            ? '<div class="catalog-grid">' + favCues.map(renderCueCard).join("") + '</div>'
+            : '<div class="panel empty-state">' +
+              '  <h3>Belum ada tongkat favorit</h3>' +
+              '  <p>Klik ikon hati (&#9829;) pada kartu produk di katalog untuk menyimpannya di sini.</p>' +
+              '  <button type="button" class="btn-gold" data-route="home">Jelajahi Katalog</button>' +
+              '</div>') +
+          '  </div>' +
+          '</section>';
+      }
+
+      // VIEW 4: DETAIL PRODUK
+      function renderProductDetailView(cueId) {
+        const cue = store.getCueById(cueId) || allCues[0];
+        store.renderHeader("kategori", cue.kategoriId);
+        const related = allCues.filter(function (c) { return c.id !== cue.id && c.kategoriId === cue.kategoriId; }).slice(0, 4);
+
+        let selectedTip = cue.tip;
+        let selectedWeight = cue.weight;
+        let selectedPkgName = "Standard Softcase";
+        let selectedPkgExtra = 0;
+        let detailQty = 1;
+
+        mainEl.innerHTML =
+          '<section class="page-banner">' +
+          '  <div class="container">' +
+          '    <h1>Detail Tongkat Billiard</h1>' +
+          '    <div class="breadcrumb">' +
+          '      <a data-route="home">Beranda</a><span>/</span>' +
+          '      <a data-route="kategori" data-cat="' + cue.kategoriId + '">' + store.escapeHtml(cue.kategoriNama) + '</a><span>/</span>' +
+          '      <strong style="color:#ffffff;">' + store.escapeHtml(cue.name) + '</strong>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>' +
+          '<section class="section-block">' +
+          '  <div class="container">' +
+          '    <div class="detail-grid">' +
+          '      <div>' +
+          '        <div class="detail-gallery">' +
+          '          <img src="' + store.escapeHtml(store.getImageUrl(cue.image)) + '" alt="' + store.escapeHtml(cue.name) + '" onerror="PSStore.handleImgError(this, \'' + store.escapeHtml(cue.image) + '\')">' +
+          '        </div>' +
+          '        <div class="detail-spec-row">' +
+          '          <div class="spec-mini"><span>Diameter Tip</span><strong>' + store.escapeHtml(cue.tip) + '</strong></div>' +
+          '          <div class="spec-mini"><span>Berat Standar</span><strong>' + store.escapeHtml(cue.weight) + '</strong></div>' +
+          '          <div class="spec-mini"><span>Tipe Joint</span><strong>' + store.escapeHtml(cue.joint) + '</strong></div>' +
+          '        </div>' +
+          '      </div>' +
+          '      <div>' +
+          '        <span class="cat-label">' + store.escapeHtml(cue.kategoriJudul) + '</span>' +
+          '        <h2 class="detail-title">' + store.escapeHtml(cue.name) + '</h2>' +
+          '        <div style="display:flex; gap:1rem; font-size:0.86rem; margin-bottom:0.5rem;">' +
+          '          <span class="rating-label">&#9733; ' + cue.rating.toFixed(1) + ' (Terverifikasi)</span>' +
+          '          <span style="color:#6ee7b7; font-weight:600;">&bull; ' + store.escapeHtml(cue.status) + '</span>' +
+          '        </div>' +
+          '        <div class="detail-price-wrap">' +
+          '          <span class="detail-price-now" id="detail-price-now">' + store.formatRupiah(cue.price) + '</span>' +
+          (cue.oldPrice ? '<span class="price-old" id="detail-price-old" style="font-size:1rem;">' + store.formatRupiah(cue.oldPrice) + '</span>' : '') +
+          '        </div>' +
+          '        <p style="color:#cbd5d0; font-size:0.95rem; margin-bottom:1.25rem;">' +
+          '          ' + store.escapeHtml(cue.name) + ' menggunakan material <strong>' + store.escapeHtml(cue.material) + '</strong> dengan tipe joint <strong>' + store.escapeHtml(cue.joint) + '</strong>.' +
+          '        </p>' +
+          '        <div class="variant-block"><span class="variant-label">Pilih Diameter Tip:</span><div class="chip-row" id="tip-chips"></div></div>' +
+          '        <div class="variant-block"><span class="variant-label">Pilih Berat (oz):</span><div class="chip-row" id="weight-chips"></div></div>' +
+          '        <div class="variant-block"><span class="variant-label">Paket Proteksi &amp; Aksesoris:</span><div class="chip-row" id="pkg-chips"></div></div>' +
+          '        <div class="detail-actions">' +
+          '          <div class="qty-stepper">' +
+          '            <button type="button" id="qty-minus">&minus;</button>' +
+          '            <span id="detail-qty">1</span>' +
+          '            <button type="button" id="qty-plus">+</button>' +
+          '          </div>' +
+          '          <button class="btn-gold" type="button" id="detail-add-btn" style="flex:1;">+ Tambah ke Keranjang</button>' +
+          '          <button class="btn-green-lg" type="button" id="detail-buy-btn">Beli Sekarang &rarr;</button>' +
+          '        </div>' +
+          '        <div class="detail-notice">' +
+          '          <strong>Garansi ProStroke:</strong> Gratis Joint Protector + Packing Pipa PVC Tebal. Garansi tukar baru bila shaft diterima dalam kondisi bengkok.' +
+          '        </div>' +
+          '      </div>' +
+          '    </div>' +
+          '    <div class="section-header"><h2>Produk Terkait di ' + store.escapeHtml(cue.kategoriNama) + '</h2></div>' +
+          '    <div class="catalog-grid">' + related.map(renderCueCard).join("") + '</div>' +
+          '  </div>' +
+          '</section>';
+
+        const tipOptions = ["12.25 mm", "12.5 mm", "12.75 mm"];
+        if (!tipOptions.includes(cue.tip)) tipOptions.push(cue.tip);
+        const weightOptions = ["18.5 oz", "19.0 oz", "19.5 oz"];
+        if (!weightOptions.includes(cue.weight)) weightOptions.push(cue.weight);
+        const pkgOptions = [
+          { name: "Standard Softcase", label: "Standard Softcase (+Rp 0)", extra: 0 },
+          { name: "Hardcase & Chalk", label: "+ Hardcase & Chalk (+Rp 250.000)", extra: 250000 }
+        ];
+
+        function renderChips() {
+          document.getElementById("tip-chips").innerHTML = tipOptions.map(function (t) {
+            return '<button type="button" class="chip ' + (selectedTip === t ? "active" : "") + '" data-tip="' + t + '">' + t + "</button>";
+          }).join("");
+          document.getElementById("weight-chips").innerHTML = weightOptions.map(function (w) {
+            return '<button type="button" class="chip ' + (selectedWeight === w ? "active" : "") + '" data-weight="' + w + '">' + w + "</button>";
+          }).join("");
+          document.getElementById("pkg-chips").innerHTML = pkgOptions.map(function (p) {
+            return '<button type="button" class="chip ' + (selectedPkgName === p.name ? "active" : "") + '" data-pkg="' + p.name + '" data-extra="' + p.extra + '">' + p.label + "</button>";
+          }).join("");
+          document.getElementById("detail-price-now").textContent = store.formatRupiah(cue.price + selectedPkgExtra);
+          const oldEl = document.getElementById("detail-price-old");
+          if (oldEl && cue.oldPrice) oldEl.textContent = store.formatRupiah(cue.oldPrice + selectedPkgExtra);
+        }
+
+        document.getElementById("tip-chips").addEventListener("click", function (e) {
+          if (e.target.dataset.tip) { selectedTip = e.target.dataset.tip; renderChips(); }
+        });
+        document.getElementById("weight-chips").addEventListener("click", function (e) {
+          if (e.target.dataset.weight) { selectedWeight = e.target.dataset.weight; renderChips(); }
+        });
+        document.getElementById("pkg-chips").addEventListener("click", function (e) {
+          if (e.target.dataset.pkg) {
+            selectedPkgName = e.target.dataset.pkg;
+            selectedPkgExtra = parseInt(e.target.dataset.extra, 10) || 0;
+            renderChips();
+          }
+        });
+        document.getElementById("qty-minus").addEventListener("click", function () {
+          detailQty = Math.max(1, detailQty - 1);
+          document.getElementById("detail-qty").textContent = detailQty;
+        });
+        document.getElementById("qty-plus").addEventListener("click", function () {
+          detailQty += 1;
+          document.getElementById("detail-qty").textContent = detailQty;
+        });
+        document.getElementById("detail-add-btn").addEventListener("click", function () {
+          const variant = selectedTip + " / " + selectedWeight + " / " + selectedPkgName;
+          store.addToCart(cue.id, detailQty, variant, selectedPkgExtra);
+          store.showToast(cue.name + " (" + detailQty + "x) masuk ke keranjang!");
+        });
+        document.getElementById("detail-buy-btn").addEventListener("click", function () {
+          const variant = selectedTip + " / " + selectedWeight + " / " + selectedPkgName;
+          store.addToCart(cue.id, detailQty, variant, selectedPkgExtra);
+          navigate("cart");
+        });
+        renderChips();
+      }
+
+      // VIEW 5: CART (cart.html — Langkah 1 dari 3)
+      function renderCartView() {
+        store.renderHeader("cart");
+        const cart = store.getCart();
+
+        let bodyHtml = "";
+        if (cart.length === 0) {
+          bodyHtml =
+            '<div class="panel empty-state">' +
+            '  <h3>Keranjang belanja masih kosong</h3>' +
+            '  <p>Silakan pilih koleksi tongkat billiard custom terlebih dahulu dari halaman katalog.</p>' +
+            '  <button type="button" class="btn-gold" data-route="home">Kembali ke Katalog</button>' +
+            '</div>';
+        } else {
+          const totals = store.getCartTotals(35000);
+          const totalQty = store.getCartCount();
+          const activePromo = store.getPromoCode();
+
+          const itemsHtml = cart.map(function (item) {
+            const itemSubtotal = item.unitPrice * item.qty;
+            return (
+              '<div class="cart-row-item">' +
+              '  <img class="cart-thumb" src="' + store.escapeHtml(store.getImageUrl(item.image)) + '" alt="' + store.escapeHtml(item.name) + '" onerror="PSStore.handleImgError(this, \'' + store.escapeHtml(item.image) + '\')">' +
+              '  <div class="cart-row-info">' +
+              '    <h3>' + store.escapeHtml(item.name) + '</h3>' +
+              '    <div class="cart-row-meta">Varian: ' + store.escapeHtml(item.variant) + '</div>' +
+              '    <div class="cart-row-unit">' + store.formatRupiah(item.unitPrice) + ' / unit</div>' +
+              '  </div>' +
+              '  <div class="cart-row-actions">' +
+              '    <div class="qty-control-box">' +
+              '      <button type="button" class="qty-step-btn btn-dec" data-key="' + store.escapeHtml(item.key) + '">&minus;</button>' +
+              '      <input type="number" class="qty-num-input" min="1" max="99" value="' + item.qty + '" data-key="' + store.escapeHtml(item.key) + '">' +
+              '      <button type="button" class="qty-step-btn btn-inc" data-key="' + store.escapeHtml(item.key) + '">+</button>' +
+              '    </div>' +
+              '    <div class="cart-row-subtotal">' + store.formatRupiah(itemSubtotal) + '</div>' +
+              '    <button type="button" class="btn-danger-outline btn-sm btn-remove" data-key="' + store.escapeHtml(item.key) + '">Hapus</button>' +
+              '  </div>' +
+              '</div>'
+            );
+          }).join("");
+
+          bodyHtml =
+            '<div class="two-col">' +
+            '  <section class="panel">' +
+            '    <div class="panel-title">' +
+            '      <span>Daftar Tongkat (' + totalQty + ' item)</span>' +
+            '      <button type="button" class="btn-danger-outline btn-sm" id="btn-clear-cart">Kosongkan Keranjang</button>' +
+            '    </div>' +
+            '    <div>' + itemsHtml + '</div>' +
+            '  </section>' +
+            '  <aside class="panel">' +
+            '    <div class="panel-title"><span>Ringkasan Belanja</span></div>' +
+            '    <div class="promo-row">' +
+            '      <input type="text" id="promo-code-input" placeholder="Kode promo (PROSTROKE10)" value="' + store.escapeHtml(activePromo) + '">' +
+            '      <button type="button" class="btn-outline btn-sm" id="btn-apply-promo">Pakai</button>' +
+            '    </div>' +
+            '    <div class="summary-row"><span>Subtotal (' + totalQty + ' item)</span><strong>' + store.formatRupiah(totals.subtotal) + '</strong></div>' +
+            (totals.discount > 0
+              ? '<div class="summary-row discount"><span>Diskon Promo (' + store.escapeHtml(totals.promoCode) + ' 10%)</span><strong>&minus;' + store.formatRupiah(totals.discount) + '</strong></div>'
+              : '') +
+            '    <div class="summary-row"><span>Estimasi Kurir Pipa PVC</span><strong>' + store.formatRupiah(totals.ongkir) + '</strong></div>' +
+            '    <hr class="summary-divider">' +
+            '    <div class="summary-total"><span>Grand Total</span><span>' + store.formatRupiah(totals.grandTotal) + '</span></div>' +
+            '    <button type="button" class="btn-gold btn-block" data-route="checkout">Lanjut ke Checkout &rarr;</button>' +
+            '    <button type="button" class="btn-outline btn-block" style="margin-top:0.65rem;" data-route="home">+ Tambah Tongkat Lainnya</button>' +
+            '  </aside>' +
+            '</div>';
+        }
+
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Langkah 1 dari 3</span>' +
+          '    <h1>Keranjang Belanja</h1>' +
+          '    <p>Atur jumlah pesanan tongkat billiard, gunakan kode promo, atau lanjutkan ke tahap checkout.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container" id="cart-root">' + bodyHtml + '</div>';
+
+        const root = document.getElementById("cart-root");
+        root.addEventListener("click", function (e) {
+          const decBtn = e.target.closest(".btn-dec");
+          if (decBtn) {
+            const key = decBtn.getAttribute("data-key");
+            const item = store.getCart().find(function (c) { return c.key === key; });
+            if (item) {
+              if (item.qty <= 1) store.removeFromCart(key);
+              else store.updateCartQty(key, item.qty - 1);
+              renderCartView();
+            }
+            return;
+          }
+          const incBtn = e.target.closest(".btn-inc");
+          if (incBtn) {
+            const key = incBtn.getAttribute("data-key");
+            const item = store.getCart().find(function (c) { return c.key === key; });
+            if (item) {
+              store.updateCartQty(key, item.qty + 1);
+              renderCartView();
+            }
+            return;
+          }
+          const removeBtn = e.target.closest(".btn-remove");
+          if (removeBtn) {
+            store.removeFromCart(removeBtn.getAttribute("data-key"));
+            renderCartView();
+            return;
+          }
+          if (e.target.id === "btn-clear-cart") {
+            store.clearCart();
+            store.showToast("Keranjang dikosongkan");
+            renderCartView();
+            return;
+          }
+          if (e.target.id === "btn-apply-promo") {
+            const input = document.getElementById("promo-code-input");
+            const res = store.applyPromoCode(input ? input.value : "");
+            store.showToast(res.valid ? "Kode promo PROSTROKE10 aktif! Diskon 10%." : "Kode promo tidak valid (coba: PROSTROKE10).");
+            renderCartView();
+          }
+        });
+        root.addEventListener("change", function (e) {
+          const input = e.target.closest(".qty-num-input");
+          if (!input) return;
+          store.updateCartQty(input.getAttribute("data-key"), parseInt(input.value, 10) || 1);
+          renderCartView();
+        });
+      }
+
+      // VIEW 6: CHECKOUT (Langkah 2 dari 3)
+      function renderCheckoutView() {
+        store.renderHeader("checkout");
+        const cart = store.getCart();
+        let shippingMethod = "courier";
+
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Langkah 2 dari 3</span>' +
+          '    <h1>Checkout Pesanan</h1>' +
+          '    <p>Lengkapi data penerima dan konfirmasi rincian tongkat billiard sebelum membayar dengan QRIS.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container">' +
+          '  <div id="checkout-root" class="checkout-single-wrap"></div>' +
+          '</div>';
+
+        const root = document.getElementById("checkout-root");
+        if (cart.length === 0) {
+          root.innerHTML =
+            '<div class="panel empty-state">' +
+            '  <h3>Tidak ada item untuk di-checkout</h3>' +
+            '  <p>Keranjang belanja Anda kosong. Silakan pilih tongkat billiard di katalog terlebih dahulu.</p>' +
+            '  <button type="button" class="btn-gold" data-route="home">Buka Katalog</button>' +
+            '</div>';
+          return;
+        }
+
+        const ongkir = 35000;
+        const totals = store.getCartTotals(ongkir);
+        const summaryItemsHtml = cart.map(function (item) {
+          return (
+            '<div class="summary-row" style="align-items:flex-start; gap:0.75rem;">' +
+            '  <span>' + store.escapeHtml(item.name) + ' <small style="color:var(--text-muted);">&times;' + item.qty + '<br>' + store.escapeHtml(item.variant) + '</small></span>' +
+            '  <strong style="white-space:nowrap;">' + store.formatRupiah(item.unitPrice * item.qty) + '</strong>' +
+            '</div>'
+          );
+        }).join("");
+
+        root.innerHTML =
+          '<form id="checkout-form" class="panel stack-form">' +
+          '  <div class="checkout-header-bar">' +
+          '    <span style="color:var(--text-muted);">Langkah 2 / 3 &bull; Pengiriman</span>' +
+          '    <button type="button" data-route="cart" style="background:none; border:none; color:var(--gold); font-weight:600; cursor:pointer;">Ubah Keranjang &rarr;</button>' +
+          '  </div>' +
+          '  <div class="checkout-brand-intro">' +
+          '    <div class="checkout-brand-badge">PS</div>' +
+          '    <div><h2>Detail Pengiriman &amp; Pembayaran</h2><p>Packing pipa PVC aman &amp; verifikasi QRIS instan</p></div>' +
+          '  </div>' +
+          '  <div class="form-group">' +
+          '    <label for="shipping">Metode Pengiriman</label>' +
+          '    <select id="shipping" name="shipping" class="form-control">' +
+          '      <option value="courier" selected>Kurir Khusus + Packing Pipa PVC (Rp 35.000)</option>' +
+          '      <option value="pickup">Ambil di Showroom Jakarta Pusat (Gratis)</option>' +
+          '    </select>' +
+          '  </div>' +
+          '  <div class="form-group"><label for="nama">Nama Lengkap *</label><input type="text" id="nama" class="form-control" placeholder="Nama Lengkap Penerima" required></div>' +
+          '  <div class="form-group"><label for="kota">Kota / Kabupaten *</label><input type="text" id="kota" class="form-control" placeholder="Contoh: Surabaya" required></div>' +
+          '  <div class="form-group">' +
+          '    <label for="telepon">Nomor WhatsApp / Ponsel *</label>' +
+          '    <div class="phone-split-group">' +
+          '      <div class="phone-country-box"><span>🇮🇩</span><span>ID</span></div>' +
+          '      <div class="phone-input-inner"><span class="phone-prefix">+62</span><input type="tel" id="telepon" class="form-control" placeholder="812 3456 789" required></div>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="form-group"><label for="alamat">Alamat Lengkap *</label><textarea id="alamat" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, kecamatan, kode pos" required></textarea></div>' +
+          '  <div class="form-group"><label for="catatan">Catatan Tambahan (Opsional)</label><input type="text" id="catatan" class="form-control" placeholder="Contoh: Cek kelurusan shaft &amp; sertakan joint protector"></div>' +
+          '  <div class="summary-compact-box">' +
+          '    <div class="panel-title" style="margin-bottom:0.75rem;"><span>Ringkasan Pesanan</span></div>' +
+          '    ' + summaryItemsHtml +
+          '    <hr class="summary-divider">' +
+          '    <div class="summary-row"><span>Subtotal</span><strong id="co-subtotal">' + store.formatRupiah(totals.subtotal) + '</strong></div>' +
+          (totals.discount > 0
+            ? '<div class="summary-row discount"><span>Diskon Promo (' + store.escapeHtml(totals.promoCode) + ')</span><strong>&minus;' + store.formatRupiah(totals.discount) + '</strong></div>'
+            : '') +
+          '    <div class="summary-row"><span>Ongkos Kirim</span><strong id="co-ongkir">' + store.formatRupiah(totals.ongkir) + '</strong></div>' +
+          '    <hr class="summary-divider">' +
+          '    <div class="summary-total" style="margin-bottom:0;"><span>Grand Total</span><span id="co-grandtotal">' + store.formatRupiah(totals.grandTotal) + '</span></div>' +
+          '  </div>' +
+          '  <div class="confirm-check-box">' +
+          '    <div class="confirm-check-left">' +
+          '      <input type="checkbox" id="confirm-order" required>' +
+          '      <label for="confirm-order" style="margin:0; font-weight:500; cursor:pointer;">Data pengiriman sudah benar &amp; bayar via <strong>QRIS Instan</strong>' +
+          '      <span style="display:block; font-size:0.78rem; color:var(--text-muted); font-weight:400; margin-top:2px;">Status pembayaran diverifikasi otomatis secara realtime.</span></label>' +
+          '    </div>' +
+          '    <span class="status-badge status-paid">QRIS</span>' +
+          '  </div>' +
+          '  <button type="submit" class="btn-gold btn-block" style="padding:0.9rem; font-size:1rem;">Buat Pesanan &amp; Bayar QRIS &rarr;</button>' +
+          '  <button type="button" class="btn-outline btn-block" style="margin-top:0.65rem;" data-route="cart">&larr; Kembali ke Keranjang</button>' +
+          '  <p class="checkout-terms-note">Dengan melanjutkan pesanan, Anda menyetujui ketentuan pengiriman &amp; garansi kelurusan shaft ProStroke Billiard.</p>' +
+          '</form>';
+
+        document.getElementById("shipping").addEventListener("change", function (e) {
+          shippingMethod = e.target.value;
+          const t = store.getCartTotals(shippingMethod === "pickup" ? 0 : 35000);
+          document.getElementById("co-ongkir").textContent = t.ongkir === 0 ? "Gratis" : store.formatRupiah(t.ongkir);
+          document.getElementById("co-grandtotal").textContent = store.formatRupiah(t.grandTotal);
+        });
+
+        document.getElementById("checkout-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const rawPhone = document.getElementById("telepon").value.trim().replace(/^(\+62|62|0)/, "");
+          const order = store.createOrder({
+            nama: document.getElementById("nama").value.trim(),
+            telepon: "+62" + rawPhone,
+            kota: document.getElementById("kota").value.trim(),
+            alamat: document.getElementById("alamat").value.trim(),
+            catatan: document.getElementById("catatan").value.trim()
+          }, shippingMethod);
+          if (order) {
+            navigate("payment", { order: order.id });
+          }
+        });
+      }
+
+      // VIEW 7: PAYMENT QRIS (payment.html — Langkah 3 dari 3)
+      function renderPaymentView(orderId) {
+        store.renderHeader("history");
+        if (!orderId) {
+          const all = store.getOrders();
+          if (all.length > 0) orderId = all[0].id;
+        }
+
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Langkah 3 dari 3 &bull; Pembayaran QRIS</span>' +
+          '    <h1>Pembayaran QRIS</h1>' +
+          '    <p>Scan kode QRIS di bawah ini atau gunakan Simulator Approval QRIS untuk menyetujui pembayaran secara realtime.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container narrow"><div id="payment-root"></div></div>';
+
+        const root = document.getElementById("payment-root");
+        let lastStatus = null;
+        let redirectTimer = null;
+
+        function draw(force) {
+          const order = orderId ? store.getOrderById(orderId) : null;
+          if (!order) {
+            root.innerHTML =
+              '<div class="panel empty-state">' +
+              '  <h3>Transaksi tidak ditemukan</h3>' +
+              '  <p>Nomor invoice tidak valid atau belum ada pesanan yang dibuat.</p>' +
+              '  <button type="button" class="btn-gold" data-route="home">Kembali ke Katalog</button>' +
+              '</div>';
+            return;
+          }
+          if (!force && lastStatus === order.status) return;
+          const prevStatus = lastStatus;
+          lastStatus = order.status;
+
+          const qrisSvg = store.generateDummyQrisSvg(order.id + "|" + order.grandTotal + "|" + order.qrisRef);
+          let statusSection = "";
+
+          if (order.status === "PAID") {
+            statusSection =
+              '<div class="realtime-banner paid">' +
+              '  <strong>&#10003; Pembayaran Berhasil (PAID)</strong><br>' +
+              '  Ref Approval: <code>' + store.escapeHtml(order.approvalRef || "-") + '</code> &bull; Waktu Lunas: ' + store.escapeHtml(store.formatWaktu(order.paidAt)) +
+              (prevStatus === "PENDING" ? '<div style="margin-top:0.5rem;">Mengalihkan ke halaman struk secara otomatis dalam <strong id="redirect-sec">3</strong> detik...</div>' : '') +
+              '</div>' +
+              '<div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">' +
+              '  <button type="button" class="btn-gold" data-route="thank-you" data-order="' + store.escapeHtml(order.id) + '">Lihat Struk Pesanan</button>' +
+              '  <button type="button" class="btn-outline" data-route="history">Lihat Riwayat Transaksi</button>' +
+              '</div>';
+          } else if (order.status === "REJECTED") {
+            statusSection =
+              '<div class="realtime-banner rejected">' +
+              '  <strong>&#10005; Pembayaran Ditolak / Dibatalkan</strong><br>' +
+              '  Waktu: ' + store.escapeHtml(store.formatWaktu(order.rejectedAt)) +
+              '</div>' +
+              '<div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">' +
+              '  <button type="button" class="btn-gold" data-route="home">Pesan Ulang</button>' +
+              '  <button type="button" class="btn-outline" data-route="history">Riwayat Transaksi</button>' +
+              '</div>';
+          } else {
+            statusSection =
+              '<div class="realtime-banner">' +
+              '  <strong>Menunggu Pembayaran QRIS</strong><br>' +
+              '  Status dipantau otomatis secara realtime. Klik tombol simulator di bawah untuk meng-approve pembayaran.' +
+              '</div>' +
+              '<div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">' +
+              '  <button type="button" class="btn-gold" data-route="simulator" data-order="' + store.escapeHtml(order.id) + '">Buka Simulator Approval QRIS &#8599;</button>' +
+              '  <button type="button" class="btn-outline" data-route="history">Riwayat Transaksi</button>' +
+              '</div>';
+          }
+
+          const itemRows = order.items.map(function (it) {
+            return (
+              '<div class="summary-row" style="align-items:flex-start; gap:0.75rem;">' +
+              '  <span>' + store.escapeHtml(it.name) + ' &times; ' + it.qty + '<br><small style="color:var(--text-muted);">' + store.escapeHtml(it.variant) + '</small></span>' +
+              '  <strong style="white-space:nowrap;">' + store.formatRupiah(it.subtotal) + '</strong>' +
+              '</div>'
+            );
+          }).join("");
+
+          root.innerHTML =
+            '<section class="panel">' +
+            '  <div class="panel-title"><span>Invoice: ' + store.escapeHtml(order.id) + '</span><span>' + store.renderStatusBadge(order.status) + '</span></div>' +
+            '  <div class="qris-box">' +
+            '    <div style="font-size:0.85rem; color:var(--text-muted);">Total Pembayaran</div>' +
+            '    <div class="qris-amount">' + store.formatRupiah(order.grandTotal) + '</div>' +
+            '    <div class="qris-frame">' +
+            '      <div class="qris-header"><span class="qris-logo">QRIS</span><span>ProStroke Billiard</span></div>' +
+            '      ' + qrisSvg +
+            '      <div class="qris-nmid">NMID: ID1026000918472 &bull; Ref: ' + store.escapeHtml(order.qrisRef) + '</div>' +
+            '    </div>' +
+            '    ' + statusSection +
+            '  </div>' +
+            '  <hr class="summary-divider" style="margin:1.75rem 0 1.25rem;">' +
+            '  <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.8rem;">Rincian Pesanan</h3>' +
+            '  ' + itemRows +
+            '  <hr class="summary-divider">' +
+            '  <div class="summary-row"><span>Subtotal</span><strong>' + store.formatRupiah(order.subtotal) + '</strong></div>' +
+            (order.discount > 0 ? '<div class="summary-row discount"><span>Diskon Promo (' + store.escapeHtml(order.promoCode) + ')</span><strong>&minus;' + store.formatRupiah(order.discount) + '</strong></div>' : '') +
+            '  <div class="summary-row"><span>Ongkos Kirim (' + store.escapeHtml(order.shippingMethod) + ')</span><strong>' + (order.ongkir === 0 ? "Gratis" : store.formatRupiah(order.ongkir)) + '</strong></div>' +
+            '  <div class="summary-total" style="margin-bottom:0;"><span>Grand Total</span><span>' + store.formatRupiah(order.grandTotal) + '</span></div>' +
+            '</section>';
+
+          if (order.status === "PAID" && prevStatus === "PENDING" && !redirectTimer) {
+            store.showToast("Pembayaran QRIS berhasil diverifikasi (PAID)!");
+            let sec = 3;
+            redirectTimer = setInterval(function () {
+              sec -= 1;
+              const secEl = document.getElementById("redirect-sec");
+              if (secEl) secEl.textContent = String(Math.max(0, sec));
+              if (sec <= 0) {
+                clearInterval(redirectTimer);
+                navigate("thank-you", { order: order.id });
+              }
+            }, 1000);
+            activeTimers.push(redirectTimer);
+          }
+        }
+
+        draw(true);
+        const poll = setInterval(function () { draw(false); }, 1000);
+        activeTimers.push(poll);
+      }
+
+      // VIEW 8: QRIS APPROVE SIMULATOR (qris-approve.html + qris-approve.js)
+      function renderSimulatorView(focusOrderId) {
+        store.renderHeader("simulator");
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Live Sync Realtime</span>' +
+          '    <h1>QRIS Approve Simulator</h1>' +
+          '    <p>Approve atau tolak transaksi QRIS pelanggan secara realtime dan langsung terhubung ke Riwayat &amp; Struk.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container narrow">' +
+          '  <div class="panel">' +
+          '    <div class="panel-title"><span>Panel Verifikasi Pembayaran QRIS</span><button type="button" class="btn-outline btn-sm" data-route="history">Lihat Riwayat &rarr;</button></div>' +
+          '    <div id="sim-root"></div>' +
+          '    <div id="sim-log" style="margin-top:1rem; font-size:0.82rem; color:var(--mint); text-align:center;"></div>' +
+          '  </div>' +
+          '</div>';
+
+        const root = document.getElementById("sim-root");
+        const logEl = document.getElementById("sim-log");
+
+        function drawSim() {
+          const orders = store.getOrders();
+          const pending = orders.filter(function (o) { return o.status === "PENDING"; });
+          const processed = orders.filter(function (o) { return o.status !== "PENDING"; });
+
+          if (focusOrderId) {
+            pending.sort(function (a, b) {
+              if (a.id === focusOrderId) return -1;
+              if (b.id === focusOrderId) return 1;
+              return 0;
+            });
+          }
+
+          const pendingHtml = pending.length === 0
+            ? '<div class="empty-state" style="padding:1.5rem;"><p style="margin:0;">Tidak ada pembayaran QRIS yang menunggu approval.</p></div>'
+            : pending.map(function (o) {
+                const isFocus = focusOrderId && o.id === focusOrderId;
+                return (
+                  '<div class="sim-tx-card ' + (isFocus ? "highlight" : "") + '">' +
+                  '  <div>' +
+                  '    <div style="font-weight:700; color:#ffffff;">' + store.escapeHtml(o.id) + (isFocus ? ' <span style="color:var(--gold);">&bull; TARGET</span>' : '') + '</div>' +
+                  '    <div style="font-size:0.8rem; color:var(--text-muted);">' + store.escapeHtml(o.customer.nama) + ' &bull; ' + store.escapeHtml(o.qrisRef) + ' &bull; ' + store.formatWaktu(o.createdAt) + '</div>' +
+                  '    <div style="font-weight:700; color:var(--gold); margin-top:0.25rem;">' + store.formatRupiah(o.grandTotal) + '</div>' +
+                  '  </div>' +
+                  '  <div style="display:flex; gap:0.5rem;">' +
+                  '    <button type="button" class="btn-sim-approve" data-sim-action="PAID" data-id="' + store.escapeHtml(o.id) + '">Approve</button>' +
+                  '    <button type="button" class="btn-danger-outline btn-sm" data-sim-action="REJECTED" data-id="' + store.escapeHtml(o.id) + '">Reject</button>' +
+                  '  </div>' +
+                  '</div>'
+                );
+              }).join("");
+
+          const processedHtml = processed.length === 0
+            ? '<p style="font-size:0.85rem; color:var(--text-muted); text-align:center; padding:1rem 0;">Belum ada transaksi yang diproses.</p>'
+            : processed.slice(0, 10).map(function (o) {
+                return (
+                  '<div class="sim-tx-card">' +
+                  '  <div>' +
+                  '    <div style="font-weight:700; color:#ffffff;">' + store.escapeHtml(o.id) + '</div>' +
+                  '    <div style="font-size:0.8rem; color:var(--text-muted);">' + store.escapeHtml(o.customer.nama) + ' &bull; ' + store.formatRupiah(o.grandTotal) + '</div>' +
+                  '  </div>' +
+                  '  <div style="display:flex; align-items:center; gap:0.5rem;">' +
+                  '    ' + store.renderStatusBadge(o.status) +
+                  '    <button type="button" class="btn-outline btn-sm" data-route="thank-you" data-order="' + store.escapeHtml(o.id) + '">Struk</button>' +
+                  '  </div>' +
+                  '</div>'
+                );
+              }).join("");
+
+          root.innerHTML =
+            '<div style="font-size:0.78rem; font-weight:700; color:var(--gold); text-transform:uppercase; margin-bottom:0.65rem;">Menunggu Approval (' + pending.length + ')</div>' +
+            pendingHtml +
+            '<div style="font-size:0.78rem; font-weight:700; color:var(--gold); text-transform:uppercase; margin:1.35rem 0 0.65rem;">Baru Diproses (' + processed.length + ')</div>' +
+            processedHtml;
+        }
+
+        root.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-sim-action]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-sim-action");
+          const id = btn.getAttribute("data-id");
+          const updated = store.updateOrderStatus(id, action);
+          if (updated) {
+            logEl.textContent = "Terkirim realtime: " + id + " -> " + action + " (" + store.formatWaktu(new Date().toISOString()) + ")";
+            store.showToast("Status " + id + " diperbarui menjadi " + action);
+            drawSim();
+          }
+        });
+
+        drawSim();
+        const poll = setInterval(drawSim, 1500);
+        activeTimers.push(poll);
+      }
+
+      // VIEW 9: RIWAYAT TRANSAKSI (history.html)
+      function renderHistoryView() {
+        store.renderHeader("history");
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Status Tersinkronisasi Realtime</span>' +
+          '    <h1>Riwayat Transaksi</h1>' +
+          '    <p>Pantau seluruh pesanan tongkat billiard dan status pembayaran QRIS Anda secara langsung.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container"><div id="history-root"></div></div>';
+
+        const root = document.getElementById("history-root");
+        let activeFilter = "ALL";
+        let lastSig = "";
+
+        function draw(force) {
+          const orders = store.getOrders();
+          const sig = activeFilter + "|" + orders.map(function (o) { return o.id + ":" + o.status; }).join(",");
+          if (!force && sig === lastSig) return;
+          lastSig = sig;
+
+          if (orders.length === 0) {
+            root.innerHTML =
+              '<div class="panel empty-state">' +
+              '  <h3>Belum ada riwayat transaksi</h3>' +
+              '  <p>Pesanan tongkat billiard yang Anda buat akan tampil di sini lengkap dengan status pembayaran QRIS secara realtime.</p>' +
+              '  <button type="button" class="btn-gold" data-route="home">Mulai Belanja</button>' +
+              '</div>';
+            return;
+          }
+
+          const filtered = orders.filter(function (o) { return activeFilter === "ALL" ? true : o.status === activeFilter; });
+          const countPending = orders.filter(function (o) { return o.status === "PENDING"; }).length;
+          const countPaid = orders.filter(function (o) { return o.status === "PAID"; }).length;
+          const countRejected = orders.filter(function (o) { return o.status === "REJECTED"; }).length;
+
+          const filterButtons =
+            '<div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.15rem;">' +
+            '  <button type="button" class="btn-sm ' + (activeFilter === "ALL" ? "btn-gold" : "btn-outline") + '" data-filter="ALL">Semua (' + orders.length + ')</button>' +
+            '  <button type="button" class="btn-sm ' + (activeFilter === "PENDING" ? "btn-gold" : "btn-outline") + '" data-filter="PENDING">Menunggu (' + countPending + ')</button>' +
+            '  <button type="button" class="btn-sm ' + (activeFilter === "PAID" ? "btn-gold" : "btn-outline") + '" data-filter="PAID">Paid (' + countPaid + ')</button>' +
+            '  <button type="button" class="btn-sm ' + (activeFilter === "REJECTED" ? "btn-gold" : "btn-outline") + '" data-filter="REJECTED">Ditolak (' + countRejected + ')</button>' +
+            '</div>';
+
+          const rowsHtml = filtered.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">Tidak ada transaksi dengan filter ini.</td></tr>'
+            : filtered.map(function (o) {
+                const itemsText = o.items.map(function (it) { return store.escapeHtml(it.name) + " &times;" + it.qty; }).join(", ");
+                const actionHtml = o.status === "PENDING"
+                  ? '<button type="button" class="btn-gold btn-sm" data-route="payment" data-order="' + store.escapeHtml(o.id) + '">Bayar QRIS</button>'
+                  : '<button type="button" class="btn-outline btn-sm" data-route="thank-you" data-order="' + store.escapeHtml(o.id) + '">Lihat Struk</button> ' +
+                    '<button type="button" class="btn-outline btn-sm" data-route="payment" data-order="' + store.escapeHtml(o.id) + '">Status</button>';
+
+                return (
+                  '<tr>' +
+                  '  <td><strong>' + store.escapeHtml(o.id) + '</strong><br><small style="color:var(--text-muted);">' + store.escapeHtml(store.formatWaktu(o.createdAt)) + '</small></td>' +
+                  '  <td><div><strong>' + store.escapeHtml(o.customer.nama) + '</strong></div><small style="color:var(--text-muted);">' + store.escapeHtml(o.customer.kota) + '</small></td>' +
+                  '  <td style="max-width:260px;">' + itemsText + '</td>' +
+                  '  <td><div style="font-size:0.78rem; color:var(--text-muted);">Sub: ' + store.formatRupiah(o.subtotal) + '</div><strong style="color:var(--gold);">' + store.formatRupiah(o.grandTotal) + '</strong></td>' +
+                  '  <td>' + store.renderStatusBadge(o.status) + (o.paidAt ? '<div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem;">' + store.escapeHtml(store.formatWaktu(o.paidAt)) + '</div>' : '') + '</td>' +
+                  '  <td style="white-space:nowrap;">' + actionHtml + '</td>' +
+                  '</tr>'
+                );
+              }).join("");
+
+          root.innerHTML =
+            '<section class="panel">' +
+            '  <div class="panel-title">' +
+            '    <span>Daftar Transaksi</span>' +
+            '    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+            '      <button type="button" class="btn-outline btn-sm" data-route="simulator">Simulator QRIS &#8599;</button>' +
+            '      <button type="button" class="btn-outline btn-sm" data-route="home">Kembali ke Katalog</button>' +
+            '    </div>' +
+            '  </div>' +
+            '  ' + filterButtons +
+            '  <div class="table-wrap">' +
+            '    <table class="data-table">' +
+            '      <thead><tr><th>Invoice</th><th>Penerima</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>' +
+            '      <tbody>' + rowsHtml + '</tbody>' +
+            '    </table>' +
+            '  </div>' +
+            '</section>';
+        }
+
+        root.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-filter]");
+          if (!btn) return;
+          activeFilter = btn.getAttribute("data-filter");
+          draw(true);
+        });
+
+        draw(true);
+        const poll = setInterval(function () { draw(false); }, 1000);
+        activeTimers.push(poll);
+      }
+
+      // VIEW 10: STRUK & KONFIRMASI (thank-you.html)
+      function renderThankYouView(orderId) {
+        store.renderHeader("history");
+        if (!orderId) {
+          const all = store.getOrders();
+          if (all.length > 0) orderId = all[0].id;
+        }
+
+        mainEl.innerHTML =
+          '<header class="page-banner">' +
+          '  <div class="container">' +
+          '    <span class="step-tag">Konfirmasi Pesanan</span>' +
+          '    <h1>Terima Kasih atas Pesanan Anda</h1>' +
+          '    <p>Berikut adalah ringkasan struk dan status pembayaran pesanan tongkat billiard Anda di ProStroke Billiard.</p>' +
+          '  </div>' +
+          '</header>' +
+          '<div class="page-container narrow"><div id="thankyou-root"></div></div>';
+
+        const root = document.getElementById("thankyou-root");
+        let lastStatus = null;
+
+        function draw(force) {
+          const order = orderId ? store.getOrderById(orderId) : null;
+          if (!order) {
+            root.innerHTML =
+              '<div class="panel empty-state">' +
+              '  <h3>Data pesanan tidak ditemukan</h3>' +
+              '  <p>Silakan lihat daftar transaksi Anda di halaman riwayat transaksi.</p>' +
+              '  <button type="button" class="btn-gold" data-route="history">Buka Riwayat Transaksi</button>' +
+              '</div>';
+            return;
+          }
+          if (!force && lastStatus === order.status) return;
+          lastStatus = order.status;
+
+          const bannerHtml =
+            order.status === "PAID"
+              ? '<div class="realtime-banner paid" style="margin-top:0; margin-bottom:1.25rem;">' +
+                '  <strong>&#10003; Pembayaran QRIS Lunas (PAID)</strong><br>' +
+                '  Terima kasih, <strong>' + store.escapeHtml(order.customer.nama) + '</strong>! Pembayaran Anda telah diverifikasi pada ' + store.escapeHtml(store.formatWaktu(order.paidAt)) + ' (Ref: <code>' + store.escapeHtml(order.approvalRef || "-") + '</code>).' +
+                '</div>'
+              : order.status === "REJECTED"
+              ? '<div class="realtime-banner rejected" style="margin-top:0; margin-bottom:1.25rem;">' +
+                '  <strong>&#10005; Pembayaran Ditolak</strong><br>' +
+                '  Transaksi ini ditolak pada ' + store.escapeHtml(store.formatWaktu(order.rejectedAt)) + '.' +
+                '</div>'
+              : '<div class="realtime-banner" style="margin-top:0; margin-bottom:1.25rem;">' +
+                '  <strong>Menunggu Pembayaran QRIS</strong><br>' +
+                '  Status akan berubah otomatis menjadi <strong>PAID</strong> begitu pembayaran di-approve. ' +
+                '  <button type="button" data-route="payment" data-order="' + store.escapeHtml(order.id) + '" style="background:none; border:none; text-decoration:underline; color:var(--gold); font-weight:600; cursor:pointer;">Kembali ke QRIS</button>' +
+                '</div>';
+
+          const rowsHtml = order.items.map(function (it) {
+            return (
+              '<tr>' +
+              '  <td><strong>' + store.escapeHtml(it.name) + '</strong><br><small style="color:var(--text-muted);">' + store.escapeHtml(it.variant) + ' &bull; ' + store.formatRupiah(it.unitPrice) + '</small></td>' +
+              '  <td style="text-align:center;">' + it.qty + '</td>' +
+              '  <td style="text-align:right;"><strong>' + store.formatRupiah(it.subtotal) + '</strong></td>' +
+              '</tr>'
+            );
+          }).join("");
+
+          root.innerHTML =
+            '<section class="panel">' +
+            '  <div class="panel-title"><span>Struk Pesanan &bull; ' + store.escapeHtml(order.id) + '</span><span>' + store.renderStatusBadge(order.status) + '</span></div>' +
+            '  ' + bannerHtml +
+            '  <div class="form-row" style="margin-bottom:1.25rem; font-size:0.88rem;">' +
+            '    <div>' +
+            '      <div style="color:var(--gold); font-size:0.76rem; font-weight:700; text-transform:uppercase; margin-bottom:0.2rem;">Data Penerima</div>' +
+            '      <div><strong>' + store.escapeHtml(order.customer.nama) + '</strong></div>' +
+            '      <div>' + store.escapeHtml(order.customer.telepon) + '</div>' +
+            '      <div>' + store.escapeHtml(order.customer.alamat) + ', ' + store.escapeHtml(order.customer.kota) + '</div>' +
+            (order.customer.catatan ? '<div style="color:var(--text-muted); margin-top:0.25rem;">Catatan: ' + store.escapeHtml(order.customer.catatan) + '</div>' : '') +
+            '    </div>' +
+            '    <div>' +
+            '      <div style="color:var(--gold); font-size:0.76rem; font-weight:700; text-transform:uppercase; margin-bottom:0.2rem;">Info Transaksi</div>' +
+            '      <div>Tanggal Order: ' + store.escapeHtml(store.formatWaktu(order.createdAt)) + '</div>' +
+            '      <div>Metode Bayar: <strong>' + store.escapeHtml(order.paymentMethod) + '</strong> (' + store.escapeHtml(order.qrisRef) + ')</div>' +
+            '      <div>Pengiriman: ' + store.escapeHtml(order.shippingMethod) + '</div>' +
+            '    </div>' +
+            '  </div>' +
+            '  <div class="table-wrap">' +
+            '    <table class="data-table">' +
+            '      <thead><tr><th>Produk &amp; Varian</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Subtotal</th></tr></thead>' +
+            '      <tbody>' + rowsHtml + '</tbody>' +
+            '    </table>' +
+            '  </div>' +
+            '  <div style="max-width:340px; margin-left:auto; margin-top:1.1rem;">' +
+            '    <div class="summary-row"><span>Subtotal</span><strong>' + store.formatRupiah(order.subtotal) + '</strong></div>' +
+            (order.discount > 0 ? '<div class="summary-row discount"><span>Diskon (' + store.escapeHtml(order.promoCode) + ')</span><strong>&minus;' + store.formatRupiah(order.discount) + '</strong></div>' : '') +
+            '    <div class="summary-row"><span>Ongkos Kirim</span><strong>' + (order.ongkir === 0 ? "Gratis" : store.formatRupiah(order.ongkir)) + '</strong></div>' +
+            '    <hr class="summary-divider">' +
+            '    <div class="summary-total" style="margin-bottom:0;"><span>Grand Total</span><span>' + store.formatRupiah(order.grandTotal) + '</span></div>' +
+            '  </div>' +
+            '  <div class="no-print" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border-dark);">' +
+            '    <button type="button" class="btn-gold" data-route="history">Lihat Riwayat Transaksi</button>' +
+            '    <button type="button" class="btn-outline" data-route="home">Belanja Lagi</button>' +
+            '    <button type="button" class="btn-outline" id="btn-print-receipt">Cetak Struk</button>' +
+            '  </div>' +
+            '</section>';
+
+          const printBtn = document.getElementById("btn-print-receipt");
+          if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+        }
+
+        draw(true);
+        const poll = setInterval(function () { draw(false); }, 1000);
+        activeTimers.push(poll);
+      }
+
+      function renderCurrentRoute() {
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get("view") || "home";
+        const cat = params.get("cat") || params.get("kategori");
+        const id = params.get("id") || params.get("produk");
+        const order = params.get("order");
+
+        if (view === "kategori" || (!params.get("view") && cat)) {
+          renderCategoryView(cat);
+        } else if (view === "produk" || (!params.get("view") && id)) {
+          renderProductDetailView(id);
+        } else if (view === "favorit" || params.get("favorit") === "1") {
+          renderFavoritesView();
+        } else if (view === "cart") {
+          renderCartView();
+        } else if (view === "checkout") {
+          renderCheckoutView();
+        } else if (view === "payment") {
+          renderPaymentView(order);
+        } else if (view === "simulator") {
+          renderSimulatorView(order);
+        } else if (view === "history") {
+          renderHistoryView();
+        } else if (view === "thank-you") {
+          renderThankYouView(order);
+        } else {
+          renderHomeView();
+        }
+      }
+
+      // Global Click Delegation
+      document.body.addEventListener("click", function (e) {
+        const favBtn = e.target.closest("[data-fav-id]");
+        if (favBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = parseInt(favBtn.getAttribute("data-fav-id"), 10);
+          const added = store.toggleFavorite(id);
+          store.showToast(added ? "Disimpan ke daftar favorit!" : "Dihapus dari daftar favorit");
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("view") === "favorit") renderFavoritesView();
+          else favBtn.classList.toggle("active", added);
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-quick-add]");
+        if (addBtn) {
+          e.stopPropagation();
+          const id = parseInt(addBtn.getAttribute("data-quick-add"), 10);
+          const cue = store.getCueById(id);
+          if (!cue) return;
+          store.addToCart(id, 1, cue.tip + " / " + cue.weight + " / Standard Softcase", 0);
+          store.showToast(cue.name + " ditambahkan ke keranjang!");
+          addBtn.textContent = "+ Tambah (" + getQtyInCartByCueId(id) + ")";
+          return;
+        }
+
+        const routeEl = e.target.closest("[data-route]");
+        if (routeEl) {
+          e.preventDefault();
+          const route = routeEl.getAttribute("data-route");
+          const routeParams = {};
+          if (routeEl.dataset.cat) routeParams.cat = routeEl.dataset.cat;
+          if (routeEl.dataset.id) routeParams.id = routeEl.dataset.id;
+          if (routeEl.dataset.order) routeParams.order = routeEl.dataset.order;
+          navigate(route, routeParams);
+        }
+      });
+
+      window.addEventListener("popstate", renderCurrentRoute);
+      store.onRealtimeUpdate(function () {
+        store.updateHeaderBadges();
+      });
+
+      store.renderFooter();
+      renderCurrentRoute();
+    })();
+  </script>
+</body>
+</html>
